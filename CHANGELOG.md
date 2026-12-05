@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Breaking changes
+
+- `POST /workspaces/{workspace}/admin/creatives/from-url` (`StoreCreativeFromUrl`) now returns HTTP `202` with `CreativeUrlImportRead` (`import.id`, `status`, `outcome`, `creative`, `error`, `created_at`, `updated_at`) instead of HTTP `201` with a creative. Call `GET /workspaces/{workspace}/admin/creatives/imports/{import}` (`ShowCreativeUrlImport`) with the returned import ID until `status` is `done` or `failed`.
+- Synchronized the vendored OpenAPI description with the live API, adding `ShowCreativeUrlImport`, workspace/audit/reporting endpoints, and removing retired sandbox, ad-test, and `/mcp/launcher/import` routes and retired `ActionProposalInput` action types.
+
 ## 0.7.1 (2026-10-17)
 
 - Both inventory routes now document the workspace `404`, which decodes as `ApiRouteNotFound`; account-not-found responses retain their message. Compatibility: `GetAccountInventory404Response` changes from a message model to a union of `ApiRouteNotFound` and `GetAccountInventory404ResponseAnyOf` (move `.Message` to `.GetAccountInventory404ResponseAnyOf.Message`); the metrics 404 decoded model changes from `openapi.ErrorMessage` to `ActionsTestsApiIndex404Response`; an existing comma-ok `e.Model().(openapi.ErrorMessage)` assertion still compiles but now returns `ok=false`, so callers must switch to `openapi.ActionsTestsApiIndex404Response` (`.ApiRouteNotFound` or `.ErrorMessage`).
