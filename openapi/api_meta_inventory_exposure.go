@@ -219,18 +219,19 @@ func (a *MetaInventoryExposureAPIService) GetAccountInventoryExecute(r ApiGetAcc
 }
 
 type ApiGetInventoryMetricsRequest struct {
-	ctx            context.Context
-	ApiService     *MetaInventoryExposureAPIService
-	workspace      int32
-	accountId      string
-	startDate      *string
-	endDate        *string
-	campaignId     *string
-	adsetId        *string
-	adId           *string
-	includeChanges *bool
-	limit          *int32
-	cursor         *string
+	ctx              context.Context
+	ApiService       *MetaInventoryExposureAPIService
+	workspace        int32
+	accountId        string
+	startDate        *string
+	endDate          *string
+	campaignId       *string
+	adsetId          *string
+	adId             *string
+	includeChanges   *bool
+	includeRevisions *bool
+	limit            *int32
+	cursor           *string
 }
 
 func (r ApiGetInventoryMetricsRequest) StartDate(startDate string) ApiGetInventoryMetricsRequest {
@@ -263,6 +264,12 @@ func (r ApiGetInventoryMetricsRequest) IncludeChanges(includeChanges bool) ApiGe
 	return r
 }
 
+// Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false.
+func (r ApiGetInventoryMetricsRequest) IncludeRevisions(includeRevisions bool) ApiGetInventoryMetricsRequest {
+	r.includeRevisions = &includeRevisions
+	return r
+}
+
 func (r ApiGetInventoryMetricsRequest) Limit(limit int32) ApiGetInventoryMetricsRequest {
 	r.limit = &limit
 	return r
@@ -280,7 +287,7 @@ func (r ApiGetInventoryMetricsRequest) Execute() (*GetInventoryMetrics200Respons
 /*
 GetInventoryMetrics Compare Meta metrics with counted arrivals
 
-Compare daily Meta metrics with PlainRouter arrivals in the account timezone, within plan retention. Unknown object IDs are never exposed.
+Compare daily Meta metrics with counted arrivals within retention. include_changes shows who changed what, and whether it came through Plainrouter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param workspace The workspace ID
@@ -337,6 +344,9 @@ func (a *MetaInventoryExposureAPIService) GetInventoryMetricsExecute(r ApiGetInv
 	}
 	if r.includeChanges != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "include_changes", r.includeChanges, "form", "")
+	}
+	if r.includeRevisions != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_revisions", r.includeRevisions, "form", "")
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
@@ -412,7 +422,7 @@ func (a *MetaInventoryExposureAPIService) GetInventoryMetricsExecute(r ApiGetInv
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ActionsTestsApiIndex404Response
+			var v GetInventoryMetrics404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

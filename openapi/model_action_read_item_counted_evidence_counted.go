@@ -23,6 +23,7 @@ type ActionReadItemCountedEvidenceCounted struct {
 	Arrivals             NullableInt32  `json:"arrivals"`
 	PurchaseCount        NullableInt32  `json:"purchase_count"`
 	PurchaseValue        NullableString `json:"purchase_value"`
+	ObservedConversions  NullableInt32  `json:"observed_conversions,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -126,6 +127,49 @@ func (o *ActionReadItemCountedEvidenceCounted) SetPurchaseValue(v string) {
 	o.PurchaseValue.Set(&v)
 }
 
+// GetObservedConversions returns the ObservedConversions field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ActionReadItemCountedEvidenceCounted) GetObservedConversions() int32 {
+	if o == nil || IsNil(o.ObservedConversions.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ObservedConversions.Get()
+}
+
+// GetObservedConversionsOk returns a tuple with the ObservedConversions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ActionReadItemCountedEvidenceCounted) GetObservedConversionsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ObservedConversions.Get(), o.ObservedConversions.IsSet()
+}
+
+// HasObservedConversions returns a boolean if a field has been set.
+func (o *ActionReadItemCountedEvidenceCounted) HasObservedConversions() bool {
+	if o != nil && o.ObservedConversions.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetObservedConversions gets a reference to the given NullableInt32 and assigns it to the ObservedConversions field.
+func (o *ActionReadItemCountedEvidenceCounted) SetObservedConversions(v int32) {
+	o.ObservedConversions.Set(&v)
+}
+
+// SetObservedConversionsNil sets the value for ObservedConversions to be an explicit nil
+func (o *ActionReadItemCountedEvidenceCounted) SetObservedConversionsNil() {
+	o.ObservedConversions.Set(nil)
+}
+
+// UnsetObservedConversions ensures that no value is present for ObservedConversions, not even an explicit nil
+func (o *ActionReadItemCountedEvidenceCounted) UnsetObservedConversions() {
+	o.ObservedConversions.Unset()
+}
+
 func (o ActionReadItemCountedEvidenceCounted) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -139,6 +183,9 @@ func (o ActionReadItemCountedEvidenceCounted) ToMap() (map[string]interface{}, e
 	toSerialize["arrivals"] = o.Arrivals.Get()
 	toSerialize["purchase_count"] = o.PurchaseCount.Get()
 	toSerialize["purchase_value"] = o.PurchaseValue.Get()
+	if o.ObservedConversions.IsSet() {
+		toSerialize["observed_conversions"] = o.ObservedConversions.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -187,6 +234,7 @@ func (o *ActionReadItemCountedEvidenceCounted) UnmarshalJSON(data []byte) (err e
 		delete(additionalProperties, "arrivals")
 		delete(additionalProperties, "purchase_count")
 		delete(additionalProperties, "purchase_value")
+		delete(additionalProperties, "observed_conversions")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Document** | **map[string]interface{}** |  | 
+**Document** | [**ActionDecisionReceiptReadDocument**](ActionDecisionReceiptReadDocument.md) |  | 
 **DocumentSha256** | **string** |  | 
 **ChainEntry** | [**ActionDecisionReceiptReadChainEntry**](ActionDecisionReceiptReadChainEntry.md) |  | 
 **Disposition** | [**ActionCurrentDisposition**](ActionCurrentDisposition.md) |  | 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewActionDecisionReceiptRead
 
-`func NewActionDecisionReceiptRead(document map[string]*interface{}, documentSha256 string, chainEntry ActionDecisionReceiptReadChainEntry, disposition ActionCurrentDisposition, ) *ActionDecisionReceiptRead`
+`func NewActionDecisionReceiptRead(document ActionDecisionReceiptReadDocument, documentSha256 string, chainEntry ActionDecisionReceiptReadChainEntry, disposition ActionCurrentDisposition, ) *ActionDecisionReceiptRead`
 
 NewActionDecisionReceiptRead instantiates a new ActionDecisionReceiptRead object
 This constructor will assign default values to properties that have it defined,
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDocument
 
-`func (o *ActionDecisionReceiptRead) GetDocument() map[string]*interface{}`
+`func (o *ActionDecisionReceiptRead) GetDocument() ActionDecisionReceiptReadDocument`
 
 GetDocument returns the Document field if non-nil, zero value otherwise.
 
 ### GetDocumentOk
 
-`func (o *ActionDecisionReceiptRead) GetDocumentOk() (*map[string]*interface{}, bool)`
+`func (o *ActionDecisionReceiptRead) GetDocumentOk() (*ActionDecisionReceiptReadDocument, bool)`
 
 GetDocumentOk returns a tuple with the Document field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDocument
 
-`func (o *ActionDecisionReceiptRead) SetDocument(v map[string]*interface{})`
+`func (o *ActionDecisionReceiptRead) SetDocument(v ActionDecisionReceiptReadDocument)`
 
 SetDocument sets Document field to given value.
 

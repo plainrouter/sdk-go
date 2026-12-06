@@ -20,14 +20,14 @@ var _ MappedNullable = &GetAccountInventory200Response{}
 
 // GetAccountInventory200Response Complete projection rows are paged within 80,000 JSON bytes, accounting for both MCP representations. Defaults are bounded. Follow next_cursor with the same scope and filters. One oversized row is explicitly refused; fields are never silently clipped.
 type GetAccountInventory200Response struct {
-	Account              map[string]*interface{}               `json:"account"`
-	Sync                 map[string]*interface{}               `json:"sync"`
-	Staleness            map[string]*interface{}               `json:"staleness"`
-	Summary              GetAccountInventory200ResponseSummary `json:"summary"`
-	Objects              []map[string]*interface{}             `json:"objects"`
-	NextCursor           NullableInt32                         `json:"next_cursor"`
-	Truncated            bool                                  `json:"truncated"`
-	Continuation         string                                `json:"continuation"`
+	Account              map[string]*interface{}                      `json:"account"`
+	Sync                 map[string]*interface{}                      `json:"sync"`
+	Staleness            map[string]*interface{}                      `json:"staleness"`
+	Summary              GetAccountInventory200ResponseSummary        `json:"summary"`
+	Objects              []GetAccountInventory200ResponseObjectsInner `json:"objects"`
+	NextCursor           NullableInt32                                `json:"next_cursor"`
+	Truncated            bool                                         `json:"truncated"`
+	Continuation         string                                       `json:"continuation"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _GetAccountInventory200Response GetAccountInventory200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetAccountInventory200Response(account map[string]*interface{}, sync map[string]*interface{}, staleness map[string]*interface{}, summary GetAccountInventory200ResponseSummary, objects []map[string]*interface{}, nextCursor NullableInt32, truncated bool, continuation string) *GetAccountInventory200Response {
+func NewGetAccountInventory200Response(account map[string]*interface{}, sync map[string]*interface{}, staleness map[string]*interface{}, summary GetAccountInventory200ResponseSummary, objects []GetAccountInventory200ResponseObjectsInner, nextCursor NullableInt32, truncated bool, continuation string) *GetAccountInventory200Response {
 	this := GetAccountInventory200Response{}
 	this.Account = account
 	this.Sync = sync
@@ -155,9 +155,9 @@ func (o *GetAccountInventory200Response) SetSummary(v GetAccountInventory200Resp
 }
 
 // GetObjects returns the Objects field value
-func (o *GetAccountInventory200Response) GetObjects() []map[string]*interface{} {
+func (o *GetAccountInventory200Response) GetObjects() []GetAccountInventory200ResponseObjectsInner {
 	if o == nil {
-		var ret []map[string]*interface{}
+		var ret []GetAccountInventory200ResponseObjectsInner
 		return ret
 	}
 
@@ -166,7 +166,7 @@ func (o *GetAccountInventory200Response) GetObjects() []map[string]*interface{} 
 
 // GetObjectsOk returns a tuple with the Objects field value
 // and a boolean to check if the value has been set.
-func (o *GetAccountInventory200Response) GetObjectsOk() ([]map[string]*interface{}, bool) {
+func (o *GetAccountInventory200Response) GetObjectsOk() ([]GetAccountInventory200ResponseObjectsInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -174,7 +174,7 @@ func (o *GetAccountInventory200Response) GetObjectsOk() ([]map[string]*interface
 }
 
 // SetObjects sets field value
-func (o *GetAccountInventory200Response) SetObjects(v []map[string]*interface{}) {
+func (o *GetAccountInventory200Response) SetObjects(v []GetAccountInventory200ResponseObjectsInner) {
 	o.Objects = v
 }
 

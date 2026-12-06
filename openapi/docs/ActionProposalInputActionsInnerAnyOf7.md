@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **TargetEntity** | [**ActionProposalInputActionsInnerAnyOf4TargetEntity**](ActionProposalInputActionsInnerAnyOf4TargetEntity.md) |  | 
-**Params** | [**EmptyClosedObject**](EmptyClosedObject.md) |  | 
+**Params** | [**ActionProposalInputActionsInnerAnyOf7Params**](ActionProposalInputActionsInnerAnyOf7Params.md) |  | 
 **Rationale** | **string** |  | 
 **IdempotencyKey** | Pointer to **string** |  | [optional] 
 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewActionProposalInputActionsInnerAnyOf7
 
-`func NewActionProposalInputActionsInnerAnyOf7(type_ string, targetEntity ActionProposalInputActionsInnerAnyOf4TargetEntity, params EmptyClosedObject, rationale string, ) *ActionProposalInputActionsInnerAnyOf7`
+`func NewActionProposalInputActionsInnerAnyOf7(type_ string, targetEntity ActionProposalInputActionsInnerAnyOf4TargetEntity, params ActionProposalInputActionsInnerAnyOf7Params, rationale string, ) *ActionProposalInputActionsInnerAnyOf7`
 
 NewActionProposalInputActionsInnerAnyOf7 instantiates a new ActionProposalInputActionsInnerAnyOf7 object
 This constructor will assign default values to properties that have it defined,
@@ -71,20 +71,20 @@ SetTargetEntity sets TargetEntity field to given value.
 
 ### GetParams
 
-`func (o *ActionProposalInputActionsInnerAnyOf7) GetParams() EmptyClosedObject`
+`func (o *ActionProposalInputActionsInnerAnyOf7) GetParams() ActionProposalInputActionsInnerAnyOf7Params`
 
 GetParams returns the Params field if non-nil, zero value otherwise.
 
 ### GetParamsOk
 
-`func (o *ActionProposalInputActionsInnerAnyOf7) GetParamsOk() (*EmptyClosedObject, bool)`
+`func (o *ActionProposalInputActionsInnerAnyOf7) GetParamsOk() (*ActionProposalInputActionsInnerAnyOf7Params, bool)`
 
 GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParams
 
-`func (o *ActionProposalInputActionsInnerAnyOf7) SetParams(v EmptyClosedObject)`
+`func (o *ActionProposalInputActionsInnerAnyOf7) SetParams(v ActionProposalInputActionsInnerAnyOf7Params)`
 
 SetParams sets Params field to given value.
 

@@ -27,7 +27,7 @@ func (function roundTripFunc) RoundTrip(request *http.Request) (*http.Response, 
 
 func TestNewConfiguresServiceGroupsAndRawClient(t *testing.T) {
 	client := New("")
-	if client.Events == nil || client.Operations == nil || client.Sandbox == nil {
+	if client.Events == nil || client.Operations == nil {
 		t.Fatal("expected all service groups")
 	}
 	if client.OpenAPI() == nil {
@@ -116,11 +116,34 @@ func TestEmptyTokenDoesNotAddAuthorization(t *testing.T) {
 		WithBaseURL("https://example.test"),
 		WithHTTPClient(&http.Client{Transport: transport}),
 	)
-	_, response, err := client.Sandbox.GetSandbox(context.Background()).Execute()
+	_, response, err := client.Operations.GetEmqReport(context.Background()).Execute()
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer response.Body.Close()
+}
+
+// TestRequestConstraintsMatchFullRoute keeps each guard on its complete route:
+// a path that only ends or starts with a guarded route is not checked by it.
+func TestRequestConstraintsMatchFullRoute(t *testing.T) {
+	for _, row := range []struct {
+		path    string
+		refused bool
+	}{
+		{"/api/v1/agent/workspaces/1/actions", true},
+		{"/api/v1/proxy/agent/workspaces/1/actions", false},
+		{"/api/v1/agent/workspaces/1/actions/extra", false},
+	} {
+		request, err := http.NewRequest(http.MethodPost, "https://example.test"+row.path, strings.NewReader(`{"account_id":true}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		request.Header.Set("Content-Type", "application/json")
+		err = validateContractRequest(request, "https://example.test/api/v1")
+		if refused := err != nil; refused != row.refused {
+			t.Errorf("%s: refused=%v, want %v (err=%v)", row.path, refused, row.refused, err)
+		}
+	}
 }
 
 // TestContractWireValidation uses a local HTTP fixture; existing transport mocks
@@ -130,14 +153,12 @@ func TestContractWireValidation(t *testing.T) {
 	var requests atomic.Int32
 	var captured atomic.Value
 	var capturedBody atomic.Value
-	var capturedPath atomic.Value
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests.Add(1)
-		capturedPath.Store(r.URL.Path)
 		captured.Store(r.URL.RawQuery)
 		body, _ := io.ReadAll(r.Body)
 		capturedBody.Store(body)
-		if r.URL.Path == "/agent/context" || r.URL.Path == "/mcp/launcher/import" || strings.Contains(r.URL.Path, "/inventory") {
+		if r.URL.Path == "/agent/context" || strings.Contains(r.URL.Path, "/inventory") {
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusNotFound)
 			if strings.Contains(r.URL.Path, "/ad-accounts/missing/") {
@@ -176,74 +197,13 @@ func TestContractWireValidation(t *testing.T) {
 	api := client.OpenAPI()
 	ctx := context.Background()
 
-	for _, row := range []struct {
-		name, baseURL, path, destination string
-		nilOperationServers              bool
-	}{
-		{name: "default", path: "/mcp/launcher/import", destination: "https://plainrouter.com/mcp/launcher/import"},
-		{name: "api-v1", baseURL: server.URL + "/api/v1", path: "/mcp/launcher/import"},
-		{name: "prefixed", baseURL: server.URL + "/proxy/api/v1/", path: "/proxy/mcp/launcher/import"},
-		{name: "bare", baseURL: server.URL, path: "/mcp/launcher/import"},
-		{name: "nil-operation-servers", baseURL: server.URL + "/api/v1", path: "/mcp/launcher/import", nilOperationServers: true},
-		{name: "api-v1beta", baseURL: "https://proxy.example/api/v1beta", path: "/api/v1beta/mcp/launcher/import", destination: "https://proxy.example/api/v1beta/mcp/launcher/import"},
-		{name: "inner-api-v1", baseURL: "https://proxy.example/api/v1/api/v1", path: "/api/v1/mcp/launcher/import", destination: "https://proxy.example/api/v1/mcp/launcher/import"},
-	} {
-		t.Run("launcher-base-url/"+row.name, func(t *testing.T) {
-			options := []Option{}
-			if row.baseURL != "" {
-				options = append(options, WithBaseURL(row.baseURL))
-			}
-			if row.destination != "" {
-				// Capture the selected destination before forwarding only to the
-				// loopback fixture. The test-scoped network guard remains active.
-				options = append(options, WithHTTPClient(&http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
-					if r.URL.String() != row.destination {
-						t.Fatalf("launcher URL = %q, want %q", r.URL, row.destination)
-					}
-					local := r.Clone(r.Context())
-					local.URL.Scheme, local.URL.Host = localURL.Scheme, localURL.Host
-					return http.DefaultTransport.RoundTrip(local)
-				})}))
-			}
-			var candidate *openapi.APIClient
-			if row.nilOperationServers {
-				configuration := &openapi.Configuration{}
-				WithBaseURL(row.baseURL)(configuration)
-				candidate = NewAPIClient(configuration)
-			} else {
-				candidate = New("", options...).OpenAPI()
-			}
-			file, err := os.CreateTemp(t.TempDir(), "launcher-*.csv")
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer file.Close()
-			if _, err := file.WriteString("id,name\n1,fixture\n"); err != nil {
-				t.Fatal(err)
-			}
-			if _, err := file.Seek(0, io.SeekStart); err != nil {
-				t.Fatal(err)
-			}
-			before := requests.Load()
-			_, response, err := candidate.DraftBatchFileImportAPI.LauncherFileImport(ctx).
-				File(file).SourceAdsetId("123").SourceAdId("456").Mode(openapi.DRAFTBATCHMODE_DUPLICATE_ADSET).Execute()
-			if response == nil || requests.Load() != before+1 {
-				t.Fatalf("expected exactly one loopback capture, response=%v err=%v", response, err)
-			}
-			defer response.Body.Close()
-			if got := capturedPath.Load().(string); got != row.path {
-				t.Fatalf("launcher path = %q, want %q", got, row.path)
-			}
-		})
-	}
-
 	t.Run("loopback-guard/non-loopback", func(t *testing.T) {
 		var networkCalls atomic.Int32
 		network := roundTripFunc(func(request *http.Request) (*http.Response, error) {
 			networkCalls.Add(1)
 			return nil, errors.New("unexpected network delegation")
 		})
-		request, err := http.NewRequest(http.MethodPost, "https://plainrouter.com/mcp/launcher/import", nil)
+		request, err := http.NewRequest(http.MethodGet, "https://plainrouter.com/api/v1/reports/emq", nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -338,44 +298,6 @@ func TestContractWireValidation(t *testing.T) {
 			}
 		}
 	})
-	t.Run("POST-sandbox-events", func(t *testing.T) {
-		// num_items is an integer only in /events. Sandbox permits this
-		// unrecognized value_data key, so the suffix route must not win.
-		input := openapi.ValidateSandboxEventRequest{EventName: "fixture",
-			AdditionalProperties: map[string]interface{}{
-				"value_data": map[string]interface{}{"num_items": true},
-			}}
-		before := requests.Load()
-		_, _, err := api.SandboxAPI.ValidateSandboxEvent(ctx).ValidateSandboxEventRequest(input).Execute()
-		if err != nil || requests.Load() != before+1 {
-			t.Fatalf("sandbox selected /events schema: %v", err)
-		}
-		// Model a future spec-derived sandbox-only integer. Keep every route,
-		// including /events first, so a suffix match would miss the new field.
-		original := requestConstraints
-		raw, err := json.Marshal(requestConstraints)
-		if err != nil {
-			t.Fatal(err)
-		}
-		var scratch []requestConstraint
-		if err := json.Unmarshal(raw, &scratch); err != nil {
-			t.Fatal(err)
-		}
-		for i := range scratch {
-			scratch[i].pattern = original[i].pattern
-			if scratch[i].Method == "POST" && scratch[i].Path == "/sandbox/events" {
-				scratch[i].Schema["properties"].(map[string]interface{})["scratch_integer"] = map[string]interface{}{"type": "integer"}
-			}
-		}
-		requestConstraints = scratch
-		defer func() { requestConstraints = original }()
-		input.AdditionalProperties = map[string]interface{}{"scratch_integer": true}
-		before = requests.Load()
-		_, _, err = api.SandboxAPI.ValidateSandboxEvent(ctx).ValidateSandboxEventRequest(input).Execute()
-		if err == nil || !strings.Contains(err.Error(), "scratch_integer") || requests.Load() != before {
-			t.Fatalf("sandbox-only integer was not refused before send: %v", err)
-		}
-	})
 	lists := []struct {
 		name string
 		call func(*int64) error
@@ -390,14 +312,6 @@ func TestContractWireValidation(t *testing.T) {
 		}},
 		{"action-rules", func(page *int64) error {
 			r := api.ActionRuleApiAPI.ActionsRulesIndex(ctx, 1)
-			if page != nil {
-				r = r.Page(*page)
-			}
-			_, _, err := r.Execute()
-			return err
-		}},
-		{"tests", func(page *int64) error {
-			r := api.AdTestApiAPI.ActionsTestsApiIndex(ctx, 1)
 			if page != nil {
 				r = r.Page(*page)
 			}
@@ -552,8 +466,8 @@ func TestContractWireValidation(t *testing.T) {
 	proposal := schemas["ActionProposalInput"].(map[string]interface{})
 	variants := proposal["properties"].(map[string]interface{})["actions"].(map[string]interface{})["items"].(map[string]interface{})["anyOf"].([]interface{})
 	union := reflect.TypeOf(openapi.ActionProposalInputActionsInner{})
-	if len(variants) != 14 || union.NumField() != len(variants) {
-		t.Fatalf("expected 14 action variants, spec=%d model=%d", len(variants), union.NumField())
+	if len(variants) != 9 || union.NumField() != len(variants) {
+		t.Fatalf("expected 9 action variants, spec=%d model=%d", len(variants), union.NumField())
 	}
 	for i, variant := range variants {
 		properties := variant.(map[string]interface{})["properties"].(map[string]interface{})
@@ -685,30 +599,21 @@ func TestContractWireValidation(t *testing.T) {
 	})
 	type workspace404Operation struct {
 		name string
-		call func(*openapi.APIClient, *os.File) (*http.Response, error)
+		call func(*openapi.APIClient) (*http.Response, error)
 	}
 	workspace404Operations := []workspace404Operation{
-		{"GET /agent/context", func(candidate *openapi.APIClient, _ *os.File) (*http.Response, error) {
+		{"GET /agent/context", func(candidate *openapi.APIClient) (*http.Response, error) {
 			_, response, err := candidate.AgentContextAPI.AgentContext(ctx).Execute()
-			return response, err
-		}},
-		{"POST /mcp/launcher/import", func(candidate *openapi.APIClient, file *os.File) (*http.Response, error) {
-			_, response, err := candidate.DraftBatchFileImportAPI.LauncherFileImport(ctx).
-				File(file).
-				SourceAdsetId("source-adset").
-				SourceAdId("source-ad").
-				Mode(openapi.DRAFTBATCHMODE_DUPLICATE_ADSET).
-				Execute()
 			return response, err
 		}},
 	}
 	for _, account := range []string{"fixture", "missing"} {
 		workspace404Operations = append(workspace404Operations,
-			workspace404Operation{"GET inventory/account=" + account, func(candidate *openapi.APIClient, _ *os.File) (*http.Response, error) {
+			workspace404Operation{"GET inventory/account=" + account, func(candidate *openapi.APIClient) (*http.Response, error) {
 				_, response, err := candidate.MetaInventoryExposureAPI.GetAccountInventory(ctx, 1, account).Execute()
 				return response, err
 			}},
-			workspace404Operation{"GET inventory/metrics/account=" + account, func(candidate *openapi.APIClient, _ *os.File) (*http.Response, error) {
+			workspace404Operation{"GET inventory/metrics/account=" + account, func(candidate *openapi.APIClient) (*http.Response, error) {
 				_, response, err := candidate.MetaInventoryExposureAPI.GetInventoryMetrics(ctx, 1, account).Execute()
 				return response, err
 			}},
@@ -717,28 +622,8 @@ func TestContractWireValidation(t *testing.T) {
 	for clientIndex, candidate := range clients {
 		for _, operation := range workspace404Operations {
 			t.Run(fmt.Sprintf("workspace-404/client=%d/%s", clientIndex, operation.name), func(t *testing.T) {
-				var file *os.File
-				if operation.name == "POST /mcp/launcher/import" {
-					configuration := candidate.GetConfig()
-					const key = "DraftBatchFileImportAPIService.LauncherFileImport"
-					originalServers := configuration.OperationServers[key]
-					configuration.OperationServers[key] = openapi.ServerConfigurations{{URL: server.URL}}
-					t.Cleanup(func() { configuration.OperationServers[key] = originalServers })
-					var err error
-					file, err = os.CreateTemp(t.TempDir(), "launcher-*.csv")
-					if err != nil {
-						t.Fatal(err)
-					}
-					if _, err := file.WriteString("id,name\n1,fixture\n"); err != nil {
-						t.Fatal(err)
-					}
-					if _, err := file.Seek(0, io.SeekStart); err != nil {
-						t.Fatal(err)
-					}
-					defer file.Close()
-				}
 				before := requests.Load()
-				response, err := operation.call(candidate, file)
+				response, err := operation.call(candidate)
 				if response == nil || response.StatusCode != http.StatusNotFound {
 					t.Fatalf("expected captured 404 response, got response=%v err=%v", response, err)
 				}
@@ -761,7 +646,7 @@ func TestContractWireValidation(t *testing.T) {
 					if model.ApiRouteNotFound != nil {
 						modelValue = *model.ApiRouteNotFound
 					}
-				case openapi.ActionsTestsApiIndex404Response:
+				case openapi.GetInventoryMetrics404Response:
 					if strings.HasSuffix(operation.name, "account=missing") {
 						if model.ErrorMessage == nil || model.ErrorMessage.Message != "Account not found." {
 							t.Fatalf("account message was lost: %#v", model)

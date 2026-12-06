@@ -18,6 +18,7 @@ import (
 // GetCookieDeclaration404Response struct for GetCookieDeclaration404Response
 type GetCookieDeclaration404Response struct {
 	ApiRouteNotFound *ApiRouteNotFound
+	ErrorMessage     *ErrorMessage
 	ArrayOfString    *[]string
 }
 
@@ -35,6 +36,19 @@ func (dst *GetCookieDeclaration404Response) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.ApiRouteNotFound = nil
+	}
+
+	// try to unmarshal JSON data into ErrorMessage
+	err = json.Unmarshal(data, &dst.ErrorMessage)
+	if err == nil {
+		jsonErrorMessage, _ := json.Marshal(dst.ErrorMessage)
+		if string(jsonErrorMessage) == "{}" { // empty struct
+			dst.ErrorMessage = nil
+		} else {
+			return nil // data stored in dst.ErrorMessage, return on the first match
+		}
+	} else {
+		dst.ErrorMessage = nil
 	}
 
 	// try to unmarshal JSON data into ArrayOfString
@@ -57,6 +71,10 @@ func (dst *GetCookieDeclaration404Response) UnmarshalJSON(data []byte) error {
 func (src GetCookieDeclaration404Response) MarshalJSON() ([]byte, error) {
 	if src.ApiRouteNotFound != nil {
 		return json.Marshal(&src.ApiRouteNotFound)
+	}
+
+	if src.ErrorMessage != nil {
+		return json.Marshal(&src.ErrorMessage)
 	}
 
 	if src.ArrayOfString != nil {

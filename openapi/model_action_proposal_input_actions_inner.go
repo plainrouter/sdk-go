@@ -17,20 +17,15 @@ import (
 
 // ActionProposalInputActionsInner struct for ActionProposalInputActionsInner
 type ActionProposalInputActionsInner struct {
-	ActionProposalInputActionsInnerAnyOf   *ActionProposalInputActionsInnerAnyOf
-	ActionProposalInputActionsInnerAnyOf1  *ActionProposalInputActionsInnerAnyOf1
-	ActionProposalInputActionsInnerAnyOf10 *ActionProposalInputActionsInnerAnyOf10
-	ActionProposalInputActionsInnerAnyOf11 *ActionProposalInputActionsInnerAnyOf11
-	ActionProposalInputActionsInnerAnyOf12 *ActionProposalInputActionsInnerAnyOf12
-	ActionProposalInputActionsInnerAnyOf13 *ActionProposalInputActionsInnerAnyOf13
-	ActionProposalInputActionsInnerAnyOf2  *ActionProposalInputActionsInnerAnyOf2
-	ActionProposalInputActionsInnerAnyOf3  *ActionProposalInputActionsInnerAnyOf3
-	ActionProposalInputActionsInnerAnyOf4  *ActionProposalInputActionsInnerAnyOf4
-	ActionProposalInputActionsInnerAnyOf5  *ActionProposalInputActionsInnerAnyOf5
-	ActionProposalInputActionsInnerAnyOf6  *ActionProposalInputActionsInnerAnyOf6
-	ActionProposalInputActionsInnerAnyOf7  *ActionProposalInputActionsInnerAnyOf7
-	ActionProposalInputActionsInnerAnyOf8  *ActionProposalInputActionsInnerAnyOf8
-	ActionProposalInputActionsInnerAnyOf9  *ActionProposalInputActionsInnerAnyOf9
+	ActionProposalInputActionsInnerAnyOf  *ActionProposalInputActionsInnerAnyOf
+	ActionProposalInputActionsInnerAnyOf1 *ActionProposalInputActionsInnerAnyOf1
+	ActionProposalInputActionsInnerAnyOf2 *ActionProposalInputActionsInnerAnyOf2
+	ActionProposalInputActionsInnerAnyOf3 *ActionProposalInputActionsInnerAnyOf3
+	ActionProposalInputActionsInnerAnyOf4 *ActionProposalInputActionsInnerAnyOf4
+	ActionProposalInputActionsInnerAnyOf5 *ActionProposalInputActionsInnerAnyOf5
+	ActionProposalInputActionsInnerAnyOf6 *ActionProposalInputActionsInnerAnyOf6
+	ActionProposalInputActionsInnerAnyOf7 *ActionProposalInputActionsInnerAnyOf7
+	ActionProposalInputActionsInnerAnyOf8 *ActionProposalInputActionsInnerAnyOf8
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
@@ -60,58 +55,6 @@ func (dst *ActionProposalInputActionsInner) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.ActionProposalInputActionsInnerAnyOf1 = nil
-	}
-
-	// try to unmarshal JSON data into ActionProposalInputActionsInnerAnyOf10
-	err = json.Unmarshal(data, &dst.ActionProposalInputActionsInnerAnyOf10)
-	if err == nil {
-		jsonActionProposalInputActionsInnerAnyOf10, _ := json.Marshal(dst.ActionProposalInputActionsInnerAnyOf10)
-		if string(jsonActionProposalInputActionsInnerAnyOf10) == "{}" { // empty struct
-			dst.ActionProposalInputActionsInnerAnyOf10 = nil
-		} else {
-			return nil // data stored in dst.ActionProposalInputActionsInnerAnyOf10, return on the first match
-		}
-	} else {
-		dst.ActionProposalInputActionsInnerAnyOf10 = nil
-	}
-
-	// try to unmarshal JSON data into ActionProposalInputActionsInnerAnyOf11
-	err = json.Unmarshal(data, &dst.ActionProposalInputActionsInnerAnyOf11)
-	if err == nil {
-		jsonActionProposalInputActionsInnerAnyOf11, _ := json.Marshal(dst.ActionProposalInputActionsInnerAnyOf11)
-		if string(jsonActionProposalInputActionsInnerAnyOf11) == "{}" { // empty struct
-			dst.ActionProposalInputActionsInnerAnyOf11 = nil
-		} else {
-			return nil // data stored in dst.ActionProposalInputActionsInnerAnyOf11, return on the first match
-		}
-	} else {
-		dst.ActionProposalInputActionsInnerAnyOf11 = nil
-	}
-
-	// try to unmarshal JSON data into ActionProposalInputActionsInnerAnyOf12
-	err = json.Unmarshal(data, &dst.ActionProposalInputActionsInnerAnyOf12)
-	if err == nil {
-		jsonActionProposalInputActionsInnerAnyOf12, _ := json.Marshal(dst.ActionProposalInputActionsInnerAnyOf12)
-		if string(jsonActionProposalInputActionsInnerAnyOf12) == "{}" { // empty struct
-			dst.ActionProposalInputActionsInnerAnyOf12 = nil
-		} else {
-			return nil // data stored in dst.ActionProposalInputActionsInnerAnyOf12, return on the first match
-		}
-	} else {
-		dst.ActionProposalInputActionsInnerAnyOf12 = nil
-	}
-
-	// try to unmarshal JSON data into ActionProposalInputActionsInnerAnyOf13
-	err = json.Unmarshal(data, &dst.ActionProposalInputActionsInnerAnyOf13)
-	if err == nil {
-		jsonActionProposalInputActionsInnerAnyOf13, _ := json.Marshal(dst.ActionProposalInputActionsInnerAnyOf13)
-		if string(jsonActionProposalInputActionsInnerAnyOf13) == "{}" { // empty struct
-			dst.ActionProposalInputActionsInnerAnyOf13 = nil
-		} else {
-			return nil // data stored in dst.ActionProposalInputActionsInnerAnyOf13, return on the first match
-		}
-	} else {
-		dst.ActionProposalInputActionsInnerAnyOf13 = nil
 	}
 
 	// try to unmarshal JSON data into ActionProposalInputActionsInnerAnyOf2
@@ -205,19 +148,6 @@ func (dst *ActionProposalInputActionsInner) UnmarshalJSON(data []byte) error {
 		dst.ActionProposalInputActionsInnerAnyOf8 = nil
 	}
 
-	// try to unmarshal JSON data into ActionProposalInputActionsInnerAnyOf9
-	err = json.Unmarshal(data, &dst.ActionProposalInputActionsInnerAnyOf9)
-	if err == nil {
-		jsonActionProposalInputActionsInnerAnyOf9, _ := json.Marshal(dst.ActionProposalInputActionsInnerAnyOf9)
-		if string(jsonActionProposalInputActionsInnerAnyOf9) == "{}" { // empty struct
-			dst.ActionProposalInputActionsInnerAnyOf9 = nil
-		} else {
-			return nil // data stored in dst.ActionProposalInputActionsInnerAnyOf9, return on the first match
-		}
-	} else {
-		dst.ActionProposalInputActionsInnerAnyOf9 = nil
-	}
-
 	return fmt.Errorf("data failed to match schemas in anyOf(ActionProposalInputActionsInner)")
 }
 
@@ -229,22 +159,6 @@ func (src ActionProposalInputActionsInner) MarshalJSON() ([]byte, error) {
 
 	if src.ActionProposalInputActionsInnerAnyOf1 != nil {
 		return json.Marshal(&src.ActionProposalInputActionsInnerAnyOf1)
-	}
-
-	if src.ActionProposalInputActionsInnerAnyOf10 != nil {
-		return json.Marshal(&src.ActionProposalInputActionsInnerAnyOf10)
-	}
-
-	if src.ActionProposalInputActionsInnerAnyOf11 != nil {
-		return json.Marshal(&src.ActionProposalInputActionsInnerAnyOf11)
-	}
-
-	if src.ActionProposalInputActionsInnerAnyOf12 != nil {
-		return json.Marshal(&src.ActionProposalInputActionsInnerAnyOf12)
-	}
-
-	if src.ActionProposalInputActionsInnerAnyOf13 != nil {
-		return json.Marshal(&src.ActionProposalInputActionsInnerAnyOf13)
 	}
 
 	if src.ActionProposalInputActionsInnerAnyOf2 != nil {
@@ -273,10 +187,6 @@ func (src ActionProposalInputActionsInner) MarshalJSON() ([]byte, error) {
 
 	if src.ActionProposalInputActionsInnerAnyOf8 != nil {
 		return json.Marshal(&src.ActionProposalInputActionsInnerAnyOf8)
-	}
-
-	if src.ActionProposalInputActionsInnerAnyOf9 != nil {
-		return json.Marshal(&src.ActionProposalInputActionsInnerAnyOf9)
 	}
 
 	return nil, nil // no data in anyOf schemas

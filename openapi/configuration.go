@@ -104,14 +104,7 @@ func NewConfiguration() *Configuration {
 				Description: "Production",
 			},
 		},
-		OperationServers: map[string]ServerConfigurations{
-			"DraftBatchFileImportAPIService.LauncherFileImport": {
-				{
-					URL:         "https://plainrouter.com",
-					Description: "No description provided",
-				},
-			},
-		},
+		OperationServers: map[string]ServerConfigurations{},
 	}
 	return cfg
 }

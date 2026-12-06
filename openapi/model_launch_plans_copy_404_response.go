@@ -17,8 +17,9 @@ import (
 
 // LaunchPlansCopy404Response struct for LaunchPlansCopy404Response
 type LaunchPlansCopy404Response struct {
-	ApiRouteNotFound *ApiRouteNotFound
-	PlanCopyNotFound *PlanCopyNotFound
+	ApiRouteNotFound    *ApiRouteNotFound
+	LauncherUnavailable *LauncherUnavailable
+	PlanCopyNotFound    *PlanCopyNotFound
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
@@ -35,6 +36,19 @@ func (dst *LaunchPlansCopy404Response) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.ApiRouteNotFound = nil
+	}
+
+	// try to unmarshal JSON data into LauncherUnavailable
+	err = json.Unmarshal(data, &dst.LauncherUnavailable)
+	if err == nil {
+		jsonLauncherUnavailable, _ := json.Marshal(dst.LauncherUnavailable)
+		if string(jsonLauncherUnavailable) == "{}" { // empty struct
+			dst.LauncherUnavailable = nil
+		} else {
+			return nil // data stored in dst.LauncherUnavailable, return on the first match
+		}
+	} else {
+		dst.LauncherUnavailable = nil
 	}
 
 	// try to unmarshal JSON data into PlanCopyNotFound
@@ -57,6 +71,10 @@ func (dst *LaunchPlansCopy404Response) UnmarshalJSON(data []byte) error {
 func (src LaunchPlansCopy404Response) MarshalJSON() ([]byte, error) {
 	if src.ApiRouteNotFound != nil {
 		return json.Marshal(&src.ApiRouteNotFound)
+	}
+
+	if src.LauncherUnavailable != nil {
+		return json.Marshal(&src.LauncherUnavailable)
 	}
 
 	if src.PlanCopyNotFound != nil {

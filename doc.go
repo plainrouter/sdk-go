@@ -16,20 +16,18 @@
 //
 // # API groups
 //
-// Client exposes three service groups:
+// Client exposes two service groups:
 //
 //   - Client.Events submits conversion events and reads event delivery
 //     state.
 //   - Client.Operations provides reporting, reconciliation, replay,
 //     deletion, and destination test operations.
-//   - Client.Sandbox discovers and validates isolated synthetic sandbox
-//     events without granting access to production data.
 //
 // The complete generated contract is available from the
 // [github.com/plainrouter/sdk-go/openapi] subpackage and through Client.OpenAPI.
 //
 // See the [Plainrouter documentation] for authentication, consent-aware event
-// shapes, sandbox usage, and operational guidance.
+// shapes, and operational guidance.
 //
 // [Plainrouter documentation]: https://plainrouter.com/docs
 package plainrouter

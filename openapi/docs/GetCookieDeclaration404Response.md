@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Message** | **string** |  | 
 **Error** | [**ApiRouteNotFoundError**](ApiRouteNotFoundError.md) |  | 
 **Request** | [**ApiRouteNotFoundRequest**](ApiRouteNotFoundRequest.md) |  | 
 **Resources** | [**ApiRouteNotFoundResources**](ApiRouteNotFoundResources.md) |  | 
@@ -12,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewGetCookieDeclaration404Response
 
-`func NewGetCookieDeclaration404Response(error_ ApiRouteNotFoundError, request ApiRouteNotFoundRequest, resources ApiRouteNotFoundResources, ) *GetCookieDeclaration404Response`
+`func NewGetCookieDeclaration404Response(message string, error_ ApiRouteNotFoundError, request ApiRouteNotFoundRequest, resources ApiRouteNotFoundResources, ) *GetCookieDeclaration404Response`
 
 NewGetCookieDeclaration404Response instantiates a new GetCookieDeclaration404Response object
 This constructor will assign default values to properties that have it defined,
@@ -26,6 +27,26 @@ will change when the set of required properties is changed
 NewGetCookieDeclaration404ResponseWithDefaults instantiates a new GetCookieDeclaration404Response object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetMessage
+
+`func (o *GetCookieDeclaration404Response) GetMessage() string`
+
+GetMessage returns the Message field if non-nil, zero value otherwise.
+
+### GetMessageOk
+
+`func (o *GetCookieDeclaration404Response) GetMessageOk() (*string, bool)`
+
+GetMessageOk returns a tuple with the Message field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMessage
+
+`func (o *GetCookieDeclaration404Response) SetMessage(v string)`
+
+SetMessage sets Message field to given value.
+
 
 ### GetError
 

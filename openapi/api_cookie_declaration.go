@@ -26,6 +26,20 @@ type ApiGetCookieDeclarationRequest struct {
 	ctx            context.Context
 	ApiService     *CookieDeclarationAPIService
 	publishableKey string
+	resultVersion  *string
+	hostname       *string
+}
+
+// Use 2 to retain separate observations for each consent phase. Other values or omission collapse rows whose v1-visible metadata is identical, preferring before_consent when observed in both phases.
+func (r ApiGetCookieDeclarationRequest) ResultVersion(resultVersion string) ApiGetCookieDeclarationRequest {
+	r.resultVersion = &resultVersion
+	return r
+}
+
+// Optional hostname without a scheme, port, or path. Normalized to lowercase without a trailing dot and independently authorized against this workspace&#39;s domains. Uses a current or pending key of a configured active or pending workspace. Returns only this host&#39;s latest completed scan and documented Plainrouter entries, with unchanged freshness and unknown states. Omit for the workspace-wide embed inventory.
+func (r ApiGetCookieDeclarationRequest) Hostname(hostname string) ApiGetCookieDeclarationRequest {
+	r.hostname = &hostname
+	return r
 }
 
 func (r ApiGetCookieDeclarationRequest) Execute() (*CookieDeclaration, *http.Response, error) {
@@ -35,7 +49,7 @@ func (r ApiGetCookieDeclarationRequest) Execute() (*CookieDeclaration, *http.Res
 /*
 GetCookieDeclaration Read the public cookie declaration
 
-Public on every plan. Returns latest completed scan metadata, never values. Invalid keys return 404 before the 300/minute per-key limiter.
+Public cookie inventory from per-host scans and documented Plainrouter entries. Reports freshness and consent-phase coverage; never returns values.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param publishableKey Workspace publishable key from the customer page source; pk_live_ followed by 32 alphanumeric characters.
@@ -72,6 +86,12 @@ func (a *CookieDeclarationAPIService) GetCookieDeclarationExecute(r ApiGetCookie
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.resultVersion != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "result_version", r.resultVersion, "form", "")
+	}
+	if r.hostname != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hostname", r.hostname, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -119,6 +139,28 @@ func (a *CookieDeclarationAPIService) GetCookieDeclarationExecute(r ApiGetCookie
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v GetCookieDeclaration404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v ErrorMessage
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

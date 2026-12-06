@@ -20,19 +20,20 @@ var _ MappedNullable = &GetInventoryMetrics200ResponseMetricsInner{}
 
 // GetInventoryMetrics200ResponseMetricsInner struct for GetInventoryMetrics200ResponseMetricsInner
 type GetInventoryMetrics200ResponseMetricsInner struct {
-	Id                   int32          `json:"id"`
-	PlatformAdAccountId  int32          `json:"platform_ad_account_id"`
-	AdExternalId         string         `json:"ad_external_id"`
-	CampaignExternalId   NullableString `json:"campaign_external_id"`
-	AdsetExternalId      NullableString `json:"adset_external_id"`
-	Date                 string         `json:"date"`
-	AccountCurrency      string         `json:"account_currency"`
-	Spend                string         `json:"spend"`
-	Impressions          int32          `json:"impressions"`
-	Clicks               int32          `json:"clicks"`
-	InlineLinkClicks     int32          `json:"inline_link_clicks"`
-	Actions              interface{}    `json:"actions"`
-	ActionValues         interface{}    `json:"action_values"`
+	Id                  int32          `json:"id"`
+	PlatformAdAccountId int32          `json:"platform_ad_account_id"`
+	AdExternalId        string         `json:"ad_external_id"`
+	CampaignExternalId  NullableString `json:"campaign_external_id"`
+	AdsetExternalId     NullableString `json:"adset_external_id"`
+	Date                string         `json:"date"`
+	AccountCurrency     string         `json:"account_currency"`
+	Spend               string         `json:"spend"`
+	Impressions         int32          `json:"impressions"`
+	Clicks              int32          `json:"clicks"`
+	InlineLinkClicks    int32          `json:"inline_link_clicks"`
+	Actions             interface{}    `json:"actions"`
+	ActionValues        interface{}    `json:"action_values"`
+	// When this row was last written from Meta. Freshness is reported by staleness, not this field.
 	FetchedAt            NullableString `json:"fetched_at"`
 	Arrivals             NullableInt32  `json:"arrivals"`
 	CreativeId           NullableString `json:"creative_id"`

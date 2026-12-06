@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Arrivals** | **NullableInt32** |  | 
 **PurchaseCount** | **NullableInt32** |  | 
 **PurchaseValue** | **NullableString** |  | 
+**ObservedConversions** | Pointer to **NullableInt32** |  | [optional] 
 
 ## Methods
 
@@ -117,6 +118,41 @@ SetPurchaseValue sets PurchaseValue field to given value.
 `func (o *ActionReadItemCountedEvidenceCounted) UnsetPurchaseValue()`
 
 UnsetPurchaseValue ensures that no value is present for PurchaseValue, not even an explicit nil
+### GetObservedConversions
+
+`func (o *ActionReadItemCountedEvidenceCounted) GetObservedConversions() int32`
+
+GetObservedConversions returns the ObservedConversions field if non-nil, zero value otherwise.
+
+### GetObservedConversionsOk
+
+`func (o *ActionReadItemCountedEvidenceCounted) GetObservedConversionsOk() (*int32, bool)`
+
+GetObservedConversionsOk returns a tuple with the ObservedConversions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetObservedConversions
+
+`func (o *ActionReadItemCountedEvidenceCounted) SetObservedConversions(v int32)`
+
+SetObservedConversions sets ObservedConversions field to given value.
+
+### HasObservedConversions
+
+`func (o *ActionReadItemCountedEvidenceCounted) HasObservedConversions() bool`
+
+HasObservedConversions returns a boolean if a field has been set.
+
+### SetObservedConversionsNil
+
+`func (o *ActionReadItemCountedEvidenceCounted) SetObservedConversionsNil(b bool)`
+
+ SetObservedConversionsNil sets the value for ObservedConversions to be an explicit nil
+
+### UnsetObservedConversions
+`func (o *ActionReadItemCountedEvidenceCounted) UnsetObservedConversions()`
+
+UnsetObservedConversions ensures that no value is present for ObservedConversions, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

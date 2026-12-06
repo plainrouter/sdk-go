@@ -22,8 +22,12 @@ var _ MappedNullable = &CookieDeclaration{}
 // CookieDeclaration struct for CookieDeclaration
 type CookieDeclaration struct {
 	// Date of the latest completed scan; null when no scan has completed. Blocked and failed scans do not replace it.
-	ScanDate             NullableTime                `json:"scan_date"`
-	Categories           CookieDeclarationCategories `json:"categories"`
+	ScanDate   NullableTime                `json:"scan_date"`
+	Categories CookieDeclarationCategories `json:"categories"`
+	// Unknown if any hostname lacks a successful scan; stale after one month or a newer unsuccessful attempt.
+	ScanStatus           string                        `json:"scan_status"`
+	Scans                []CookieDeclarationScansInner `json:"scans"`
+	Coverage             CookieDeclarationCoverage     `json:"coverage"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,10 +37,13 @@ type _CookieDeclaration CookieDeclaration
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCookieDeclaration(scanDate NullableTime, categories CookieDeclarationCategories) *CookieDeclaration {
+func NewCookieDeclaration(scanDate NullableTime, categories CookieDeclarationCategories, scanStatus string, scans []CookieDeclarationScansInner, coverage CookieDeclarationCoverage) *CookieDeclaration {
 	this := CookieDeclaration{}
 	this.ScanDate = scanDate
 	this.Categories = categories
+	this.ScanStatus = scanStatus
+	this.Scans = scans
+	this.Coverage = coverage
 	return &this
 }
 
@@ -98,6 +105,78 @@ func (o *CookieDeclaration) SetCategories(v CookieDeclarationCategories) {
 	o.Categories = v
 }
 
+// GetScanStatus returns the ScanStatus field value
+func (o *CookieDeclaration) GetScanStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ScanStatus
+}
+
+// GetScanStatusOk returns a tuple with the ScanStatus field value
+// and a boolean to check if the value has been set.
+func (o *CookieDeclaration) GetScanStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ScanStatus, true
+}
+
+// SetScanStatus sets field value
+func (o *CookieDeclaration) SetScanStatus(v string) {
+	o.ScanStatus = v
+}
+
+// GetScans returns the Scans field value
+func (o *CookieDeclaration) GetScans() []CookieDeclarationScansInner {
+	if o == nil {
+		var ret []CookieDeclarationScansInner
+		return ret
+	}
+
+	return o.Scans
+}
+
+// GetScansOk returns a tuple with the Scans field value
+// and a boolean to check if the value has been set.
+func (o *CookieDeclaration) GetScansOk() ([]CookieDeclarationScansInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Scans, true
+}
+
+// SetScans sets field value
+func (o *CookieDeclaration) SetScans(v []CookieDeclarationScansInner) {
+	o.Scans = v
+}
+
+// GetCoverage returns the Coverage field value
+func (o *CookieDeclaration) GetCoverage() CookieDeclarationCoverage {
+	if o == nil {
+		var ret CookieDeclarationCoverage
+		return ret
+	}
+
+	return o.Coverage
+}
+
+// GetCoverageOk returns a tuple with the Coverage field value
+// and a boolean to check if the value has been set.
+func (o *CookieDeclaration) GetCoverageOk() (*CookieDeclarationCoverage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Coverage, true
+}
+
+// SetCoverage sets field value
+func (o *CookieDeclaration) SetCoverage(v CookieDeclarationCoverage) {
+	o.Coverage = v
+}
+
 func (o CookieDeclaration) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -110,6 +189,9 @@ func (o CookieDeclaration) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["scan_date"] = o.ScanDate.Get()
 	toSerialize["categories"] = o.Categories
+	toSerialize["scan_status"] = o.ScanStatus
+	toSerialize["scans"] = o.Scans
+	toSerialize["coverage"] = o.Coverage
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -125,6 +207,9 @@ func (o *CookieDeclaration) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"scan_date",
 		"categories",
+		"scan_status",
+		"scans",
+		"coverage",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -156,6 +241,9 @@ func (o *CookieDeclaration) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "scan_date")
 		delete(additionalProperties, "categories")
+		delete(additionalProperties, "scan_status")
+		delete(additionalProperties, "scans")
+		delete(additionalProperties, "coverage")
 		o.AdditionalProperties = additionalProperties
 	}
 

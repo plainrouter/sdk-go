@@ -22,7 +22,7 @@ var _ MappedNullable = &ActionProposalInputActionsInnerAnyOf7{}
 type ActionProposalInputActionsInnerAnyOf7 struct {
 	Type                 string                                            `json:"type"`
 	TargetEntity         ActionProposalInputActionsInnerAnyOf4TargetEntity `json:"target_entity"`
-	Params               EmptyClosedObject                                 `json:"params"`
+	Params               ActionProposalInputActionsInnerAnyOf7Params       `json:"params"`
 	Rationale            string                                            `json:"rationale"`
 	IdempotencyKey       *string                                           `json:"idempotency_key,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -34,7 +34,7 @@ type _ActionProposalInputActionsInnerAnyOf7 ActionProposalInputActionsInnerAnyOf
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewActionProposalInputActionsInnerAnyOf7(type_ string, targetEntity ActionProposalInputActionsInnerAnyOf4TargetEntity, params EmptyClosedObject, rationale string) *ActionProposalInputActionsInnerAnyOf7 {
+func NewActionProposalInputActionsInnerAnyOf7(type_ string, targetEntity ActionProposalInputActionsInnerAnyOf4TargetEntity, params ActionProposalInputActionsInnerAnyOf7Params, rationale string) *ActionProposalInputActionsInnerAnyOf7 {
 	this := ActionProposalInputActionsInnerAnyOf7{}
 	this.Type = type_
 	this.TargetEntity = targetEntity
@@ -100,9 +100,9 @@ func (o *ActionProposalInputActionsInnerAnyOf7) SetTargetEntity(v ActionProposal
 }
 
 // GetParams returns the Params field value
-func (o *ActionProposalInputActionsInnerAnyOf7) GetParams() EmptyClosedObject {
+func (o *ActionProposalInputActionsInnerAnyOf7) GetParams() ActionProposalInputActionsInnerAnyOf7Params {
 	if o == nil {
-		var ret EmptyClosedObject
+		var ret ActionProposalInputActionsInnerAnyOf7Params
 		return ret
 	}
 
@@ -111,7 +111,7 @@ func (o *ActionProposalInputActionsInnerAnyOf7) GetParams() EmptyClosedObject {
 
 // GetParamsOk returns a tuple with the Params field value
 // and a boolean to check if the value has been set.
-func (o *ActionProposalInputActionsInnerAnyOf7) GetParamsOk() (*EmptyClosedObject, bool) {
+func (o *ActionProposalInputActionsInnerAnyOf7) GetParamsOk() (*ActionProposalInputActionsInnerAnyOf7Params, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -119,7 +119,7 @@ func (o *ActionProposalInputActionsInnerAnyOf7) GetParamsOk() (*EmptyClosedObjec
 }
 
 // SetParams sets field value
-func (o *ActionProposalInputActionsInnerAnyOf7) SetParams(v EmptyClosedObject) {
+func (o *ActionProposalInputActionsInnerAnyOf7) SetParams(v ActionProposalInputActionsInnerAnyOf7Params) {
 	o.Params = v
 }
 

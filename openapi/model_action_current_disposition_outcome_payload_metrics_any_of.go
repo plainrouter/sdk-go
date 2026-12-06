@@ -24,9 +24,9 @@ type ActionCurrentDispositionOutcomePayloadMetricsAnyOf struct {
 	Days     []string       `json:"days,omitempty"`
 	Currency NullableString `json:"currency,omitempty"`
 	Timezone *string        `json:"timezone,omitempty"`
-	// Decimal spend in ISO currency minor units; null when daily mirror data is missing.
+	// Decimal spend in ISO currency subunits; null when spend is unavailable, including missing daily mirror data or a currency without an ISO subunit.
 	SpendMinor NullableString `json:"spend_minor,omitempty"`
-	// Arrivals counted by PlainRouter through Signals, never provider conversions.
+	// Arrivals counted by Plainrouter through Signals, never provider conversions.
 	CountedArrivals NullableInt32 `json:"counted_arrivals,omitempty"`
 	// Spend divided by counted arrivals, in ISO currency minor units, displayed to six decimal places.
 	CostPerCountedArrivalMinor NullableString `json:"cost_per_counted_arrival_minor,omitempty"`

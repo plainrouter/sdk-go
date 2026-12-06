@@ -7,14 +7,17 @@ Name | Type | Description | Notes
 **Id** | **NullableInt32** |  | 
 **WorkspaceId** | **int32** |  | 
 **ExecutionMode** | **string** |  | 
+**AgentMode** | **string** |  | 
+**AutoPermissions** | [**ActionPolicyReadDataAutoPermissions**](ActionPolicyReadDataAutoPermissions.md) |  | 
 **OutcomeCheckAfterHours** | **int32** |  | 
 **AnomalyThresholdPercent** | **string** |  | 
+**AccountPolicy** | Pointer to [**ActionPolicyReadDataAccountPolicy**](ActionPolicyReadDataAccountPolicy.md) |  | [optional] 
 
 ## Methods
 
 ### NewActionPolicyReadData
 
-`func NewActionPolicyReadData(id NullableInt32, workspaceId int32, executionMode string, outcomeCheckAfterHours int32, anomalyThresholdPercent string, ) *ActionPolicyReadData`
+`func NewActionPolicyReadData(id NullableInt32, workspaceId int32, executionMode string, agentMode string, autoPermissions ActionPolicyReadDataAutoPermissions, outcomeCheckAfterHours int32, anomalyThresholdPercent string, ) *ActionPolicyReadData`
 
 NewActionPolicyReadData instantiates a new ActionPolicyReadData object
 This constructor will assign default values to properties that have it defined,
@@ -99,6 +102,46 @@ and a boolean to check if the value has been set.
 SetExecutionMode sets ExecutionMode field to given value.
 
 
+### GetAgentMode
+
+`func (o *ActionPolicyReadData) GetAgentMode() string`
+
+GetAgentMode returns the AgentMode field if non-nil, zero value otherwise.
+
+### GetAgentModeOk
+
+`func (o *ActionPolicyReadData) GetAgentModeOk() (*string, bool)`
+
+GetAgentModeOk returns a tuple with the AgentMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgentMode
+
+`func (o *ActionPolicyReadData) SetAgentMode(v string)`
+
+SetAgentMode sets AgentMode field to given value.
+
+
+### GetAutoPermissions
+
+`func (o *ActionPolicyReadData) GetAutoPermissions() ActionPolicyReadDataAutoPermissions`
+
+GetAutoPermissions returns the AutoPermissions field if non-nil, zero value otherwise.
+
+### GetAutoPermissionsOk
+
+`func (o *ActionPolicyReadData) GetAutoPermissionsOk() (*ActionPolicyReadDataAutoPermissions, bool)`
+
+GetAutoPermissionsOk returns a tuple with the AutoPermissions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoPermissions
+
+`func (o *ActionPolicyReadData) SetAutoPermissions(v ActionPolicyReadDataAutoPermissions)`
+
+SetAutoPermissions sets AutoPermissions field to given value.
+
+
 ### GetOutcomeCheckAfterHours
 
 `func (o *ActionPolicyReadData) GetOutcomeCheckAfterHours() int32`
@@ -138,6 +181,31 @@ and a boolean to check if the value has been set.
 
 SetAnomalyThresholdPercent sets AnomalyThresholdPercent field to given value.
 
+
+### GetAccountPolicy
+
+`func (o *ActionPolicyReadData) GetAccountPolicy() ActionPolicyReadDataAccountPolicy`
+
+GetAccountPolicy returns the AccountPolicy field if non-nil, zero value otherwise.
+
+### GetAccountPolicyOk
+
+`func (o *ActionPolicyReadData) GetAccountPolicyOk() (*ActionPolicyReadDataAccountPolicy, bool)`
+
+GetAccountPolicyOk returns a tuple with the AccountPolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountPolicy
+
+`func (o *ActionPolicyReadData) SetAccountPolicy(v ActionPolicyReadDataAccountPolicy)`
+
+SetAccountPolicy sets AccountPolicy field to given value.
+
+### HasAccountPolicy
+
+`func (o *ActionPolicyReadData) HasAccountPolicy() bool`
+
+HasAccountPolicy returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

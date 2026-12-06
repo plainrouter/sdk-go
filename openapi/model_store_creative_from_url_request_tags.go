@@ -17,7 +17,7 @@ import (
 // checks if the StoreCreativeFromUrlRequestTags type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StoreCreativeFromUrlRequestTags{}
 
-// StoreCreativeFromUrlRequestTags Optional flat map of at most 32 string tags; reserved keys count toward the cap. For a creative from an outside tool, set generator and generator_job, plus parent_creative for a variation. Values are stored unchanged. PlainRouter’s own creative tools will set these on every creative they make; intake performs no generation, rendering or scoring.
+// StoreCreativeFromUrlRequestTags Optional flat map of at most 32 string tags; reserved keys count toward the cap. For a creative from an outside tool, set generator and generator_job, plus parent_creative for a variation. Values are stored unchanged; intake performs no generation, rendering or scoring.
 type StoreCreativeFromUrlRequestTags struct {
 	// Lowercase slug naming the outside tool that made the creative.
 	Generator *string `json:"generator,omitempty" validate:"regexp=^[a-z0-9-]{1\\,64}$"`

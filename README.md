@@ -38,7 +38,7 @@ func main() {
 
 Keep tokens out of source control; load them from your environment or secret manager.
 
-Pass an empty token to use zero-auth synthetic sandbox operations. Applications that need generated wire models, request builders, or low-level configuration can use `client.OpenAPI()` or import the `openapi` subpackage directly.
+Applications that need generated wire models, request builders, or low-level configuration can use `client.OpenAPI()` or import the `openapi` subpackage directly.
 
 ## Migrating from v0.5
 
@@ -63,7 +63,7 @@ gh workflow run regenerate.yml --repo plainrouter/sdk-go -f branch=<branch-name>
 
 Optionally pass `-f expected_spec_sha256=<sha256>` to pin the expected `spec/openapi.json` digest. The workflow runs with read-only permissions and uploads a `regenerate-<branch>` artifact (slashes in the branch name become `-`; retained for 7 days) containing `regenerate.patch`, `regenerate.stat`, `build.log`, `vet.log` and `test.log`. If `go build`, `go vet` or `go test` fails on the regenerated code, the run ends red but the artifact is still uploaded. Download the artifact, review and apply `regenerate.patch` on the commit shown in the job summary (`git apply --index regenerate.patch`), update any hand-written code or tests if needed, and push the commit so the normal CI checks run on the branch.
 
-The six Actions and Launch list operations accept `int64` pages through `10^16`. Leave page unset to omit it and use the server default of page 1. The server also accepts integer strings; the Go setters take integers. See [CHANGELOG.md](CHANGELOG.md) for the complete contract delta.
+The five Actions and Launch list operations accept `int64` pages through `10^16`. Leave page unset to omit it and use the server default of page 1. The server also accepts integer strings; the Go setters take integers. See [CHANGELOG.md](CHANGELOG.md) for the complete contract delta.
 
 ## License
 

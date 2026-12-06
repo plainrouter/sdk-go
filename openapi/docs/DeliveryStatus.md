@@ -27,6 +27,8 @@
 
 * `SKIPPED_DUPLICATE` (value: `"skipped:duplicate"`)
 
+* `SKIPPED_LIFECYCLE` (value: `"skipped:lifecycle"`)
+
 * `UNKNOWN_DEFAULT_OPEN_API` (value: `"unknown_default_open_api"`)
 
 

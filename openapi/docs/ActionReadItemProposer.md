@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**Name** | Pointer to **string** | PlainRouter for a system proposer; omitted for people and agents. | [optional] 
+**Name** | Pointer to **string** | Plainrouter for a system proposer; omitted for people and agents. | [optional] 
 
 ## Methods
 

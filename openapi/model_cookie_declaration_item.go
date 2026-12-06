@@ -22,11 +22,22 @@ var _ MappedNullable = &CookieDeclarationItem{}
 type CookieDeclarationItem struct {
 	Name           string `json:"name"`
 	ProviderDomain string `json:"provider_domain"`
-	Party          string `json:"party"`
-	// Observed UTC expiry date, Session, or Until removed.
+	// Hostname projection only: catalog provider name or Plainrouter; null means use provider_domain.
+	ProviderName NullableString `json:"provider_name,omitempty"`
+	// Hostname projection only: observed session/persistent state wins over catalog retention. Observed session cookies use Session; persistent cookies reject session-only catalog retention. Otherwise catalog retention or documented Plainrouter/storage duration. Null when unknown; expiry remains the observed date or legacy description.
+	Duration NullableString `json:"duration,omitempty"`
+	// Hostname projection only: distinguishes HTTP cookies, local storage and session storage.
+	Type  *string `json:"type,omitempty"`
+	Party string  `json:"party"`
+	// Observed UTC expiry date, Session, Until removed, or a documented conditional duration.
 	Expiry string `json:"expiry"`
 	// Purpose from the Open Cookie Database, where available.
-	Purpose              NullableString `json:"purpose"`
+	Purpose NullableString `json:"purpose"`
+	// Scan observations use before_consent or after_accept; missing or invalid phases default to before_consent. Only documented transmission-gated Plainrouter entries use when_allowed, depending on the applicable consent policy.
+	ConsentPhase string `json:"consent_phase"`
+	Source       string `json:"source"`
+	// Conditions under which a documented Plainrouter entry is used.
+	Condition            NullableString `json:"condition"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,13 +47,16 @@ type _CookieDeclarationItem CookieDeclarationItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCookieDeclarationItem(name string, providerDomain string, party string, expiry string, purpose NullableString) *CookieDeclarationItem {
+func NewCookieDeclarationItem(name string, providerDomain string, party string, expiry string, purpose NullableString, consentPhase string, source string, condition NullableString) *CookieDeclarationItem {
 	this := CookieDeclarationItem{}
 	this.Name = name
 	this.ProviderDomain = providerDomain
 	this.Party = party
 	this.Expiry = expiry
 	this.Purpose = purpose
+	this.ConsentPhase = consentPhase
+	this.Source = source
+	this.Condition = condition
 	return &this
 }
 
@@ -100,6 +114,124 @@ func (o *CookieDeclarationItem) GetProviderDomainOk() (*string, bool) {
 // SetProviderDomain sets field value
 func (o *CookieDeclarationItem) SetProviderDomain(v string) {
 	o.ProviderDomain = v
+}
+
+// GetProviderName returns the ProviderName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CookieDeclarationItem) GetProviderName() string {
+	if o == nil || IsNil(o.ProviderName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProviderName.Get()
+}
+
+// GetProviderNameOk returns a tuple with the ProviderName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CookieDeclarationItem) GetProviderNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProviderName.Get(), o.ProviderName.IsSet()
+}
+
+// HasProviderName returns a boolean if a field has been set.
+func (o *CookieDeclarationItem) HasProviderName() bool {
+	if o != nil && o.ProviderName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProviderName gets a reference to the given NullableString and assigns it to the ProviderName field.
+func (o *CookieDeclarationItem) SetProviderName(v string) {
+	o.ProviderName.Set(&v)
+}
+
+// SetProviderNameNil sets the value for ProviderName to be an explicit nil
+func (o *CookieDeclarationItem) SetProviderNameNil() {
+	o.ProviderName.Set(nil)
+}
+
+// UnsetProviderName ensures that no value is present for ProviderName, not even an explicit nil
+func (o *CookieDeclarationItem) UnsetProviderName() {
+	o.ProviderName.Unset()
+}
+
+// GetDuration returns the Duration field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CookieDeclarationItem) GetDuration() string {
+	if o == nil || IsNil(o.Duration.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Duration.Get()
+}
+
+// GetDurationOk returns a tuple with the Duration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CookieDeclarationItem) GetDurationOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Duration.Get(), o.Duration.IsSet()
+}
+
+// HasDuration returns a boolean if a field has been set.
+func (o *CookieDeclarationItem) HasDuration() bool {
+	if o != nil && o.Duration.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDuration gets a reference to the given NullableString and assigns it to the Duration field.
+func (o *CookieDeclarationItem) SetDuration(v string) {
+	o.Duration.Set(&v)
+}
+
+// SetDurationNil sets the value for Duration to be an explicit nil
+func (o *CookieDeclarationItem) SetDurationNil() {
+	o.Duration.Set(nil)
+}
+
+// UnsetDuration ensures that no value is present for Duration, not even an explicit nil
+func (o *CookieDeclarationItem) UnsetDuration() {
+	o.Duration.Unset()
+}
+
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *CookieDeclarationItem) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CookieDeclarationItem) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *CookieDeclarationItem) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *CookieDeclarationItem) SetType(v string) {
+	o.Type = &v
 }
 
 // GetParty returns the Party field value
@@ -176,6 +308,80 @@ func (o *CookieDeclarationItem) SetPurpose(v string) {
 	o.Purpose.Set(&v)
 }
 
+// GetConsentPhase returns the ConsentPhase field value
+func (o *CookieDeclarationItem) GetConsentPhase() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ConsentPhase
+}
+
+// GetConsentPhaseOk returns a tuple with the ConsentPhase field value
+// and a boolean to check if the value has been set.
+func (o *CookieDeclarationItem) GetConsentPhaseOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ConsentPhase, true
+}
+
+// SetConsentPhase sets field value
+func (o *CookieDeclarationItem) SetConsentPhase(v string) {
+	o.ConsentPhase = v
+}
+
+// GetSource returns the Source field value
+func (o *CookieDeclarationItem) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *CookieDeclarationItem) GetSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *CookieDeclarationItem) SetSource(v string) {
+	o.Source = v
+}
+
+// GetCondition returns the Condition field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CookieDeclarationItem) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CookieDeclarationItem) GetConditionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// SetCondition sets field value
+func (o *CookieDeclarationItem) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+
 func (o CookieDeclarationItem) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -188,9 +394,21 @@ func (o CookieDeclarationItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["provider_domain"] = o.ProviderDomain
+	if o.ProviderName.IsSet() {
+		toSerialize["provider_name"] = o.ProviderName.Get()
+	}
+	if o.Duration.IsSet() {
+		toSerialize["duration"] = o.Duration.Get()
+	}
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
+	}
 	toSerialize["party"] = o.Party
 	toSerialize["expiry"] = o.Expiry
 	toSerialize["purpose"] = o.Purpose.Get()
+	toSerialize["consent_phase"] = o.ConsentPhase
+	toSerialize["source"] = o.Source
+	toSerialize["condition"] = o.Condition.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -209,6 +427,9 @@ func (o *CookieDeclarationItem) UnmarshalJSON(data []byte) (err error) {
 		"party",
 		"expiry",
 		"purpose",
+		"consent_phase",
+		"source",
+		"condition",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -240,9 +461,15 @@ func (o *CookieDeclarationItem) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "provider_domain")
+		delete(additionalProperties, "provider_name")
+		delete(additionalProperties, "duration")
+		delete(additionalProperties, "type")
 		delete(additionalProperties, "party")
 		delete(additionalProperties, "expiry")
 		delete(additionalProperties, "purpose")
+		delete(additionalProperties, "consent_phase")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "condition")
 		o.AdditionalProperties = additionalProperties
 	}
 

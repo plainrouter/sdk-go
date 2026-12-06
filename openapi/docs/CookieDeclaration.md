@@ -6,12 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ScanDate** | **NullableTime** | Date of the latest completed scan; null when no scan has completed. Blocked and failed scans do not replace it. | 
 **Categories** | [**CookieDeclarationCategories**](CookieDeclarationCategories.md) |  | 
+**ScanStatus** | **string** | Unknown if any hostname lacks a successful scan; stale after one month or a newer unsuccessful attempt. | 
+**Scans** | [**[]CookieDeclarationScansInner**](CookieDeclarationScansInner.md) |  | 
+**Coverage** | [**CookieDeclarationCoverage**](CookieDeclarationCoverage.md) |  | 
 
 ## Methods
 
 ### NewCookieDeclaration
 
-`func NewCookieDeclaration(scanDate NullableTime, categories CookieDeclarationCategories, ) *CookieDeclaration`
+`func NewCookieDeclaration(scanDate NullableTime, categories CookieDeclarationCategories, scanStatus string, scans []CookieDeclarationScansInner, coverage CookieDeclarationCoverage, ) *CookieDeclaration`
 
 NewCookieDeclaration instantiates a new CookieDeclaration object
 This constructor will assign default values to properties that have it defined,
@@ -74,6 +77,66 @@ and a boolean to check if the value has been set.
 `func (o *CookieDeclaration) SetCategories(v CookieDeclarationCategories)`
 
 SetCategories sets Categories field to given value.
+
+
+### GetScanStatus
+
+`func (o *CookieDeclaration) GetScanStatus() string`
+
+GetScanStatus returns the ScanStatus field if non-nil, zero value otherwise.
+
+### GetScanStatusOk
+
+`func (o *CookieDeclaration) GetScanStatusOk() (*string, bool)`
+
+GetScanStatusOk returns a tuple with the ScanStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScanStatus
+
+`func (o *CookieDeclaration) SetScanStatus(v string)`
+
+SetScanStatus sets ScanStatus field to given value.
+
+
+### GetScans
+
+`func (o *CookieDeclaration) GetScans() []CookieDeclarationScansInner`
+
+GetScans returns the Scans field if non-nil, zero value otherwise.
+
+### GetScansOk
+
+`func (o *CookieDeclaration) GetScansOk() (*[]CookieDeclarationScansInner, bool)`
+
+GetScansOk returns a tuple with the Scans field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScans
+
+`func (o *CookieDeclaration) SetScans(v []CookieDeclarationScansInner)`
+
+SetScans sets Scans field to given value.
+
+
+### GetCoverage
+
+`func (o *CookieDeclaration) GetCoverage() CookieDeclarationCoverage`
+
+GetCoverage returns the Coverage field if non-nil, zero value otherwise.
+
+### GetCoverageOk
+
+`func (o *CookieDeclaration) GetCoverageOk() (*CookieDeclarationCoverage, bool)`
+
+GetCoverageOk returns a tuple with the Coverage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoverage
+
+`func (o *CookieDeclaration) SetCoverage(v CookieDeclarationCoverage)`
+
+SetCoverage sets Coverage field to given value.
 
 
 

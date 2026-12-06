@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **CapturedAt** | **string** |  | 
 **Window** | [**NullableActionReadItemCountedEvidenceWindow**](ActionReadItemCountedEvidenceWindow.md) |  | 
 **Currency** | **NullableString** |  | 
-**CurrencyNote** | **string** |  | 
+**CurrencyNote** | **string** | Meta reports inline link clicks and its attributed website purchases; Plainrouter counts arrivals and purchases it recorded, with purchases only from coverage.purchases.since. Money is in major units of the ad account currency; counted values in other currencies are not included. | 
+**ConversionDefinition** | Pointer to [**ActionReadItemCountedEvidenceConversionDefinition**](ActionReadItemCountedEvidenceConversionDefinition.md) |  | [optional] 
 **MetaReported** | [**ActionReadItemCountedEvidenceMetaReported**](ActionReadItemCountedEvidenceMetaReported.md) |  | 
 **Counted** | [**ActionReadItemCountedEvidenceCounted**](ActionReadItemCountedEvidenceCounted.md) |  | 
 **Coverage** | [**ActionReadItemCountedEvidenceCoverage**](ActionReadItemCountedEvidenceCoverage.md) |  | 
@@ -151,6 +152,31 @@ and a boolean to check if the value has been set.
 
 SetCurrencyNote sets CurrencyNote field to given value.
 
+
+### GetConversionDefinition
+
+`func (o *ActionReadItemCountedEvidence) GetConversionDefinition() ActionReadItemCountedEvidenceConversionDefinition`
+
+GetConversionDefinition returns the ConversionDefinition field if non-nil, zero value otherwise.
+
+### GetConversionDefinitionOk
+
+`func (o *ActionReadItemCountedEvidence) GetConversionDefinitionOk() (*ActionReadItemCountedEvidenceConversionDefinition, bool)`
+
+GetConversionDefinitionOk returns a tuple with the ConversionDefinition field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConversionDefinition
+
+`func (o *ActionReadItemCountedEvidence) SetConversionDefinition(v ActionReadItemCountedEvidenceConversionDefinition)`
+
+SetConversionDefinition sets ConversionDefinition field to given value.
+
+### HasConversionDefinition
+
+`func (o *ActionReadItemCountedEvidence) HasConversionDefinition() bool`
+
+HasConversionDefinition returns a boolean if a field has been set.
 
 ### GetMetaReported
 

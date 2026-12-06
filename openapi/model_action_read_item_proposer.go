@@ -21,7 +21,7 @@ var _ MappedNullable = &ActionReadItemProposer{}
 // ActionReadItemProposer struct for ActionReadItemProposer
 type ActionReadItemProposer struct {
 	Type string `json:"type"`
-	// PlainRouter for a system proposer; omitted for people and agents.
+	// Plainrouter for a system proposer; omitted for people and agents.
 	Name                 *string `json:"name,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
