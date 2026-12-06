@@ -7,6 +7,9 @@ unions (including an empty-array branch). Those fields intentionally represent a
 exact unions with an unconstrained schema makes the generated type `interface{}`
 without narrowing accepted input. It also emits the invalid type `nil` for a
 schema that is only ever null, which receives the same replacement.
+Union field names are derived from each branch's Go type, so a map or array
+branch whose values may be null (`map[string]*string`, `[]*string`) puts `*`
+inside an identifier; such unions receive the same replacement.
 The signed source contract remains byte-for-byte unchanged in spec/openapi.json.
 """
 
@@ -37,6 +40,29 @@ def is_free_form_container(variants: list[Any]) -> bool:
     )
 
 
+def is_nullable(schema: Any) -> bool:
+    """A schema whose value may be null."""
+    if not isinstance(schema, dict):
+        return False
+    kind = schema.get("type")
+    if kind == "null" or (isinstance(kind, list) and "null" in kind):
+        return True
+    return any(is_nullable(variant) for variant in schema.get("anyOf", []))
+
+
+def has_nullable_container(variants: list[Any]) -> bool:
+    """A map branch with nullable values or an array branch with nullable items."""
+    for variant in variants:
+        if not isinstance(variant, dict):
+            continue
+        if variant.get("type") == "object" and not variant.get("properties"):
+            if is_nullable(variant.get("additionalProperties")):
+                return True
+        if variant.get("type") == "array" and is_nullable(variant.get("items")):
+            return True
+    return False
+
+
 def normalize(value: Any) -> int:
     changed = 0
     if isinstance(value, dict):
@@ -47,7 +73,11 @@ def normalize(value: Any) -> int:
                 for variant in variants
                 if isinstance(variant, dict) and isinstance(variant.get("type"), str)
             }
-            if (types == {"object", "array", "null"} and len(variants) == 3) or is_free_form_container(variants):
+            if (
+                (types == {"object", "array", "null"} and len(variants) == 3)
+                or is_free_form_container(variants)
+                or has_nullable_container(variants)
+            ):
                 description = value.get("description")
                 value.clear()
                 if description is not None:
