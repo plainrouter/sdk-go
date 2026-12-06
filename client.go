@@ -9,12 +9,11 @@ import (
 
 // Client is the curated entry point for the Plainrouter API.
 //
-// Events, Operations, and Sandbox expose the generated service groups without
-// placing every generated model and accessor in the root package index.
+// Events and Operations expose the generated service groups without placing
+// every generated model and accessor in the root package index.
 type Client struct {
 	Events     *openapi.EventAPIService
 	Operations *openapi.OperationsAPIService
-	Sandbox    *openapi.SandboxAPIService
 
 	openapi *openapi.APIClient
 }
@@ -28,8 +27,8 @@ type Option func(*openapi.Configuration)
 // every request automatically.
 var ContextAccessToken = openapi.ContextAccessToken
 
-// New creates a Plainrouter client. Pass an empty token for the zero-auth
-// synthetic sandbox operations.
+// New creates a Plainrouter client. An empty token sends requests without an
+// Authorization header.
 func New(token string, options ...Option) *Client {
 	configuration := openapi.NewConfiguration()
 	if token != "" {
@@ -44,7 +43,6 @@ func New(token string, options ...Option) *Client {
 	return &Client{
 		Events:     generated.EventAPI,
 		Operations: generated.OperationsAPI,
-		Sandbox:    generated.SandboxAPI,
 		openapi:    generated,
 	}
 }
@@ -75,19 +73,11 @@ func (client *Client) OpenAPI() *openapi.APIClient {
 
 // WithBaseURL overrides the default Plainrouter API base URL. It is intended
 // for tests, proxies, and self-hosted compatible endpoints.
-// Launcher import uses this URL with a trailing /api/v1 removed.
 func WithBaseURL(baseURL string) Option {
 	return func(configuration *openapi.Configuration) {
 		baseURL := strings.TrimRight(baseURL, "/")
 		configuration.Servers = openapi.ServerConfigurations{{
 			URL:         baseURL,
-			Description: "Custom",
-		}}
-		if configuration.OperationServers == nil {
-			configuration.OperationServers = make(map[string]openapi.ServerConfigurations)
-		}
-		configuration.OperationServers["DraftBatchFileImportAPIService.LauncherFileImport"] = openapi.ServerConfigurations{{
-			URL:         strings.TrimSuffix(baseURL, "/api/v1"),
 			Description: "Custom",
 		}}
 	}

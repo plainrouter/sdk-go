@@ -38,7 +38,7 @@ func main() {
 
 Keep tokens out of source control; load them from your environment or secret manager.
 
-Pass an empty token to use zero-auth synthetic sandbox operations. Applications that need generated wire models, request builders, or low-level configuration can use `client.OpenAPI()` or import the `openapi` subpackage directly.
+Applications that need generated wire models, request builders, or low-level configuration can use `client.OpenAPI()` or import the `openapi` subpackage directly.
 
 ## Migrating from v0.5
 
@@ -53,7 +53,7 @@ The generated contract moved from the root package to `github.com/plainrouter/sd
 
 Run `scripts/generate.sh` to regenerate the `openapi` subpackage and `scripts/check-generated.sh` to verify that committed output matches the signed contract. The root package is repository-owned and intentionally small. Its constructors reject JSON booleans in integer fields and unknown keys in closed request objects before sending, including values supplied through permissive maps. These guards are generated from the signed spec; numbers and numeric strings are preserved.
 
-The six Actions and Launch list operations accept `int64` pages through `10^16`. Leave page unset to omit it and use the server default of page 1. The server also accepts integer strings; the Go setters take integers. See [CHANGELOG.md](CHANGELOG.md) for the complete contract delta.
+The five Actions and Launch list operations accept `int64` pages through `10^16`. Leave page unset to omit it and use the server default of page 1. The server also accepts integer strings; the Go setters take integers. See [CHANGELOG.md](CHANGELOG.md) for the complete contract delta.
 
 ## License
 
