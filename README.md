@@ -53,6 +53,16 @@ The generated contract moved from the root package to `github.com/plainrouter/sd
 
 Run `scripts/generate.sh` to regenerate the `openapi` subpackage and `scripts/check-generated.sh` to verify that committed output matches the signed contract. The root package is repository-owned and intentionally small. Its constructors reject JSON booleans in integer fields and unknown keys in closed request objects before sending, including values supplied through permissive maps. These guards are generated from the signed spec; numbers and numeric strings are preserved.
 
+### Regenerating on GitHub Actions
+
+If Go and Java 21 are not installed locally, run the manual **Regenerate Go client** workflow (`.github/workflows/regenerate.yml`) from the **Actions** tab or with the GitHub CLI:
+
+```bash
+gh workflow run regenerate.yml --repo plainrouter/sdk-go -f branch=<branch-name>
+```
+
+Optionally pass `-f expected_spec_sha256=<sha256>` to pin the expected `spec/openapi.json` digest. The workflow runs with read-only permissions and uploads a `regenerate-<branch>` artifact (slashes in the branch name become `-`; retained for 7 days) containing `regenerate.patch`, `regenerate.stat`, `build.log`, `vet.log` and `test.log`. If `go build`, `go vet` or `go test` fails on the regenerated code, the run ends red but the artifact is still uploaded. Download the artifact, review and apply `regenerate.patch` on the commit shown in the job summary (`git apply --index regenerate.patch`), update any hand-written code or tests if needed, and push the commit so the normal CI checks run on the branch.
+
 The six Actions and Launch list operations accept `int64` pages through `10^16`. Leave page unset to omit it and use the server default of page 1. The server also accepts integer strings; the Go setters take integers. See [CHANGELOG.md](CHANGELOG.md) for the complete contract delta.
 
 ## License
