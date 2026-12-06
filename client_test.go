@@ -123,6 +123,29 @@ func TestEmptyTokenDoesNotAddAuthorization(t *testing.T) {
 	defer response.Body.Close()
 }
 
+// TestRequestConstraintsMatchFullRoute keeps each guard on its complete route:
+// a path that only ends or starts with a guarded route is not checked by it.
+func TestRequestConstraintsMatchFullRoute(t *testing.T) {
+	for _, row := range []struct {
+		path    string
+		refused bool
+	}{
+		{"/api/v1/agent/workspaces/1/actions", true},
+		{"/api/v1/proxy/agent/workspaces/1/actions", false},
+		{"/api/v1/agent/workspaces/1/actions/extra", false},
+	} {
+		request, err := http.NewRequest(http.MethodPost, "https://example.test"+row.path, strings.NewReader(`{"account_id":true}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		request.Header.Set("Content-Type", "application/json")
+		err = validateContractRequest(request, "https://example.test/api/v1")
+		if refused := err != nil; refused != row.refused {
+			t.Errorf("%s: refused=%v, want %v (err=%v)", row.path, refused, row.refused, err)
+		}
+	}
+}
+
 // TestContractWireValidation uses a local HTTP fixture; existing transport mocks
 // cannot prove that invalid bodies send zero requests or that optional pages are
 // absent from a real request URL.

@@ -9,7 +9,8 @@ without narrowing accepted input. It also emits the invalid type `nil` for a
 schema that is only ever null, which receives the same replacement.
 Union field names are derived from each branch's Go type, so a map or array
 branch whose values may be null (`map[string]*string`, `[]*string`) puts `*`
-inside an identifier; such unions receive the same replacement.
+inside an identifier; such unions receive the same replacement. A nullable
+map or array whose only other branch is null is typed directly and kept.
 The signed source contract remains byte-for-byte unchanged in spec/openapi.json.
 """
 
@@ -51,10 +52,19 @@ def is_nullable(schema: Any) -> bool:
 
 
 def has_nullable_container(variants: list[Any]) -> bool:
-    """A map branch with nullable values or an array branch with nullable items."""
-    for variant in variants:
-        if not isinstance(variant, dict):
-            continue
+    """A map branch with nullable values or an array branch with nullable items.
+
+    Only a union with at least two non-null branches becomes a generated union
+    struct with type-derived field names.
+    """
+    branches = [
+        variant
+        for variant in variants
+        if isinstance(variant, dict) and variant.get("type") != "null"
+    ]
+    if len(branches) < 2:
+        return False
+    for variant in branches:
         if variant.get("type") == "object" and not variant.get("properties"):
             if is_nullable(variant.get("additionalProperties")):
                 return True
