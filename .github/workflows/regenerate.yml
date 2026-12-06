@@ -24,7 +24,7 @@ concurrency:
 jobs:
   regenerate:
     name: Regenerate client
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5 # v6.2.0
         with:
           go-version: "1.27.x"
-          cache: true
+          cache: false
 
       - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
         with:
@@ -50,8 +50,9 @@ jobs:
         env:
           BRANCH: ${{ inputs.branch }}
         run: |
-          safe_branch="${BRANCH//\//-}"
+          safe_branch="$(printf '%s' "$BRANCH" | tr '/\\:"<>|*?' '-' | tr -d '\r\n')"
           echo "artifact_name=regenerate-${safe_branch}" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Verify signed OpenAPI contract
         env:
@@ -113,11 +114,13 @@ jobs:
           VET_OUTCOME: ${{ steps.vet.outcome }}
           TEST_OUTCOME: ${{ steps.test.outcome }}
           ARTIFACT_NAME: ${{ steps.meta.outputs.artifact_name }}
+          COMMIT: ${{ steps.meta.outputs.commit }}
         run: |
           {
             echo "## Go client regeneration"
             echo ""
             echo "- Branch: \`${BRANCH}\`"
+            echo "- Commit: \`${COMMIT}\` (apply the patch on this commit)"
             echo "- Artifact: \`${ARTIFACT_NAME}\`"
             echo "- \`go build ./...\`: ${BUILD_OUTCOME}"
             echo "- \`go vet ./...\`: ${VET_OUTCOME}"
@@ -133,3 +136,13 @@ jobs:
               echo "No generated drift (empty patch)."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if build, vet or test failed
+        if: steps.build.outcome == 'failure' || steps.vet.outcome == 'failure' || steps.test.outcome == 'failure'
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          VET_OUTCOME: ${{ steps.vet.outcome }}
+          TEST_OUTCOME: ${{ steps.test.outcome }}
+        run: |
+          echo "::error::go build: ${BUILD_OUTCOME}, go vet: ${VET_OUTCOME}, go test: ${TEST_OUTCOME}. The patch and logs were uploaded; see build.log, vet.log and test.log in the artifact."
+          exit 1
