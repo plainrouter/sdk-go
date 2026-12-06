@@ -20,11 +20,14 @@ var _ MappedNullable = &ActionPolicyReadData{}
 
 // ActionPolicyReadData struct for ActionPolicyReadData
 type ActionPolicyReadData struct {
-	Id                      NullableInt32 `json:"id"`
-	WorkspaceId             int32         `json:"workspace_id"`
-	ExecutionMode           string        `json:"execution_mode"`
-	OutcomeCheckAfterHours  int32         `json:"outcome_check_after_hours"`
-	AnomalyThresholdPercent string        `json:"anomaly_threshold_percent"`
+	Id                      NullableInt32                       `json:"id"`
+	WorkspaceId             int32                               `json:"workspace_id"`
+	ExecutionMode           string                              `json:"execution_mode"`
+	AgentMode               string                              `json:"agent_mode"`
+	AutoPermissions         ActionPolicyReadDataAutoPermissions `json:"auto_permissions"`
+	OutcomeCheckAfterHours  int32                               `json:"outcome_check_after_hours"`
+	AnomalyThresholdPercent string                              `json:"anomaly_threshold_percent"`
+	AccountPolicy           *ActionPolicyReadDataAccountPolicy  `json:"account_policy,omitempty"`
 	AdditionalProperties    map[string]interface{}
 }
 
@@ -34,11 +37,13 @@ type _ActionPolicyReadData ActionPolicyReadData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewActionPolicyReadData(id NullableInt32, workspaceId int32, executionMode string, outcomeCheckAfterHours int32, anomalyThresholdPercent string) *ActionPolicyReadData {
+func NewActionPolicyReadData(id NullableInt32, workspaceId int32, executionMode string, agentMode string, autoPermissions ActionPolicyReadDataAutoPermissions, outcomeCheckAfterHours int32, anomalyThresholdPercent string) *ActionPolicyReadData {
 	this := ActionPolicyReadData{}
 	this.Id = id
 	this.WorkspaceId = workspaceId
 	this.ExecutionMode = executionMode
+	this.AgentMode = agentMode
+	this.AutoPermissions = autoPermissions
 	this.OutcomeCheckAfterHours = outcomeCheckAfterHours
 	this.AnomalyThresholdPercent = anomalyThresholdPercent
 	return &this
@@ -126,6 +131,54 @@ func (o *ActionPolicyReadData) SetExecutionMode(v string) {
 	o.ExecutionMode = v
 }
 
+// GetAgentMode returns the AgentMode field value
+func (o *ActionPolicyReadData) GetAgentMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AgentMode
+}
+
+// GetAgentModeOk returns a tuple with the AgentMode field value
+// and a boolean to check if the value has been set.
+func (o *ActionPolicyReadData) GetAgentModeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AgentMode, true
+}
+
+// SetAgentMode sets field value
+func (o *ActionPolicyReadData) SetAgentMode(v string) {
+	o.AgentMode = v
+}
+
+// GetAutoPermissions returns the AutoPermissions field value
+func (o *ActionPolicyReadData) GetAutoPermissions() ActionPolicyReadDataAutoPermissions {
+	if o == nil {
+		var ret ActionPolicyReadDataAutoPermissions
+		return ret
+	}
+
+	return o.AutoPermissions
+}
+
+// GetAutoPermissionsOk returns a tuple with the AutoPermissions field value
+// and a boolean to check if the value has been set.
+func (o *ActionPolicyReadData) GetAutoPermissionsOk() (*ActionPolicyReadDataAutoPermissions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AutoPermissions, true
+}
+
+// SetAutoPermissions sets field value
+func (o *ActionPolicyReadData) SetAutoPermissions(v ActionPolicyReadDataAutoPermissions) {
+	o.AutoPermissions = v
+}
+
 // GetOutcomeCheckAfterHours returns the OutcomeCheckAfterHours field value
 func (o *ActionPolicyReadData) GetOutcomeCheckAfterHours() int32 {
 	if o == nil {
@@ -174,6 +227,38 @@ func (o *ActionPolicyReadData) SetAnomalyThresholdPercent(v string) {
 	o.AnomalyThresholdPercent = v
 }
 
+// GetAccountPolicy returns the AccountPolicy field value if set, zero value otherwise.
+func (o *ActionPolicyReadData) GetAccountPolicy() ActionPolicyReadDataAccountPolicy {
+	if o == nil || IsNil(o.AccountPolicy) {
+		var ret ActionPolicyReadDataAccountPolicy
+		return ret
+	}
+	return *o.AccountPolicy
+}
+
+// GetAccountPolicyOk returns a tuple with the AccountPolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActionPolicyReadData) GetAccountPolicyOk() (*ActionPolicyReadDataAccountPolicy, bool) {
+	if o == nil || IsNil(o.AccountPolicy) {
+		return nil, false
+	}
+	return o.AccountPolicy, true
+}
+
+// HasAccountPolicy returns a boolean if a field has been set.
+func (o *ActionPolicyReadData) HasAccountPolicy() bool {
+	if o != nil && !IsNil(o.AccountPolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountPolicy gets a reference to the given ActionPolicyReadDataAccountPolicy and assigns it to the AccountPolicy field.
+func (o *ActionPolicyReadData) SetAccountPolicy(v ActionPolicyReadDataAccountPolicy) {
+	o.AccountPolicy = &v
+}
+
 func (o ActionPolicyReadData) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -187,8 +272,13 @@ func (o ActionPolicyReadData) ToMap() (map[string]interface{}, error) {
 	toSerialize["id"] = o.Id.Get()
 	toSerialize["workspace_id"] = o.WorkspaceId
 	toSerialize["execution_mode"] = o.ExecutionMode
+	toSerialize["agent_mode"] = o.AgentMode
+	toSerialize["auto_permissions"] = o.AutoPermissions
 	toSerialize["outcome_check_after_hours"] = o.OutcomeCheckAfterHours
 	toSerialize["anomaly_threshold_percent"] = o.AnomalyThresholdPercent
+	if !IsNil(o.AccountPolicy) {
+		toSerialize["account_policy"] = o.AccountPolicy
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -205,6 +295,8 @@ func (o *ActionPolicyReadData) UnmarshalJSON(data []byte) (err error) {
 		"id",
 		"workspace_id",
 		"execution_mode",
+		"agent_mode",
+		"auto_permissions",
 		"outcome_check_after_hours",
 		"anomaly_threshold_percent",
 	}
@@ -239,8 +331,11 @@ func (o *ActionPolicyReadData) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "workspace_id")
 		delete(additionalProperties, "execution_mode")
+		delete(additionalProperties, "agent_mode")
+		delete(additionalProperties, "auto_permissions")
 		delete(additionalProperties, "outcome_check_after_hours")
 		delete(additionalProperties, "anomaly_threshold_percent")
+		delete(additionalProperties, "account_policy")
 		o.AdditionalProperties = additionalProperties
 	}
 

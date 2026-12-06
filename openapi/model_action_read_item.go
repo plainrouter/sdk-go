@@ -20,13 +20,16 @@ var _ MappedNullable = &ActionReadItem{}
 
 // ActionReadItem struct for ActionReadItem
 type ActionReadItem struct {
-	Id                   string                                `json:"id"`
-	BatchId              string                                `json:"batch_id"`
-	WorkspaceId          int32                                 `json:"workspace_id"`
-	Type                 string                                `json:"type"`
-	TargetEntityType     string                                `json:"target_entity_type"`
-	TargetEntityId       string                                `json:"target_entity_id"`
-	TargetEntityName     NullableString                        `json:"target_entity_name"`
+	Id               string         `json:"id"`
+	BatchId          string         `json:"batch_id"`
+	WorkspaceId      int32          `json:"workspace_id"`
+	Type             string         `json:"type"`
+	TargetEntityType string         `json:"target_entity_type"`
+	TargetEntityId   string         `json:"target_entity_id"`
+	TargetEntityName NullableString `json:"target_entity_name"`
+	// Frozen automation turn-on authorization, revision, check, slot, item, condition snapshot hash, freshness and operation key. Present for automation runs.
+	AutomationContext    map[string]*interface{}               `json:"automation_context,omitempty"`
+	CopyResult           NullableActionCopyResult              `json:"copy_result,omitempty"`
 	CountedEvidence      NullableActionReadItemCountedEvidence `json:"counted_evidence,omitempty"`
 	Params               interface{}                           `json:"params"`
 	Rationale            string                                `json:"rationale"`
@@ -245,6 +248,81 @@ func (o *ActionReadItem) GetTargetEntityNameOk() (*string, bool) {
 // SetTargetEntityName sets field value
 func (o *ActionReadItem) SetTargetEntityName(v string) {
 	o.TargetEntityName.Set(&v)
+}
+
+// GetAutomationContext returns the AutomationContext field value if set, zero value otherwise.
+func (o *ActionReadItem) GetAutomationContext() map[string]*interface{} {
+	if o == nil || IsNil(o.AutomationContext) {
+		var ret map[string]*interface{}
+		return ret
+	}
+	return o.AutomationContext
+}
+
+// GetAutomationContextOk returns a tuple with the AutomationContext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActionReadItem) GetAutomationContextOk() (map[string]*interface{}, bool) {
+	if o == nil || IsNil(o.AutomationContext) {
+		return map[string]*interface{}{}, false
+	}
+	return o.AutomationContext, true
+}
+
+// HasAutomationContext returns a boolean if a field has been set.
+func (o *ActionReadItem) HasAutomationContext() bool {
+	if o != nil && !IsNil(o.AutomationContext) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutomationContext gets a reference to the given map[string]*interface{} and assigns it to the AutomationContext field.
+func (o *ActionReadItem) SetAutomationContext(v map[string]*interface{}) {
+	o.AutomationContext = v
+}
+
+// GetCopyResult returns the CopyResult field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ActionReadItem) GetCopyResult() ActionCopyResult {
+	if o == nil || IsNil(o.CopyResult.Get()) {
+		var ret ActionCopyResult
+		return ret
+	}
+	return *o.CopyResult.Get()
+}
+
+// GetCopyResultOk returns a tuple with the CopyResult field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ActionReadItem) GetCopyResultOk() (*ActionCopyResult, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CopyResult.Get(), o.CopyResult.IsSet()
+}
+
+// HasCopyResult returns a boolean if a field has been set.
+func (o *ActionReadItem) HasCopyResult() bool {
+	if o != nil && o.CopyResult.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCopyResult gets a reference to the given NullableActionCopyResult and assigns it to the CopyResult field.
+func (o *ActionReadItem) SetCopyResult(v ActionCopyResult) {
+	o.CopyResult.Set(&v)
+}
+
+// SetCopyResultNil sets the value for CopyResult to be an explicit nil
+func (o *ActionReadItem) SetCopyResultNil() {
+	o.CopyResult.Set(nil)
+}
+
+// UnsetCopyResult ensures that no value is present for CopyResult, not even an explicit nil
+func (o *ActionReadItem) UnsetCopyResult() {
+	o.CopyResult.Unset()
 }
 
 // GetCountedEvidence returns the CountedEvidence field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -593,6 +671,12 @@ func (o ActionReadItem) ToMap() (map[string]interface{}, error) {
 	toSerialize["target_entity_type"] = o.TargetEntityType
 	toSerialize["target_entity_id"] = o.TargetEntityId
 	toSerialize["target_entity_name"] = o.TargetEntityName.Get()
+	if !IsNil(o.AutomationContext) {
+		toSerialize["automation_context"] = o.AutomationContext
+	}
+	if o.CopyResult.IsSet() {
+		toSerialize["copy_result"] = o.CopyResult.Get()
+	}
 	if o.CountedEvidence.IsSet() {
 		toSerialize["counted_evidence"] = o.CountedEvidence.Get()
 	}
@@ -678,6 +762,8 @@ func (o *ActionReadItem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "target_entity_type")
 		delete(additionalProperties, "target_entity_id")
 		delete(additionalProperties, "target_entity_name")
+		delete(additionalProperties, "automation_context")
+		delete(additionalProperties, "copy_result")
 		delete(additionalProperties, "counted_evidence")
 		delete(additionalProperties, "params")
 		delete(additionalProperties, "rationale")

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Sync** | **map[string]interface{}** |  | 
 **Staleness** | **map[string]interface{}** |  | 
 **Summary** | [**GetAccountInventory200ResponseSummary**](GetAccountInventory200ResponseSummary.md) |  | 
-**Objects** | **[]map[string]*interface{}** |  | 
+**Objects** | [**[]GetAccountInventory200ResponseObjectsInner**](GetAccountInventory200ResponseObjectsInner.md) |  | 
 **NextCursor** | **NullableInt32** |  | 
 **Truncated** | **bool** |  | 
 **Continuation** | **string** |  | 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewGetAccountInventory200Response
 
-`func NewGetAccountInventory200Response(account map[string]*interface{}, sync map[string]*interface{}, staleness map[string]*interface{}, summary GetAccountInventory200ResponseSummary, objects []map[string]*interface{}, nextCursor NullableInt32, truncated bool, continuation string, ) *GetAccountInventory200Response`
+`func NewGetAccountInventory200Response(account map[string]*interface{}, sync map[string]*interface{}, staleness map[string]*interface{}, summary GetAccountInventory200ResponseSummary, objects []GetAccountInventory200ResponseObjectsInner, nextCursor NullableInt32, truncated bool, continuation string, ) *GetAccountInventory200Response`
 
 NewGetAccountInventory200Response instantiates a new GetAccountInventory200Response object
 This constructor will assign default values to properties that have it defined,
@@ -114,20 +114,20 @@ SetSummary sets Summary field to given value.
 
 ### GetObjects
 
-`func (o *GetAccountInventory200Response) GetObjects() []map[string]*interface{}`
+`func (o *GetAccountInventory200Response) GetObjects() []GetAccountInventory200ResponseObjectsInner`
 
 GetObjects returns the Objects field if non-nil, zero value otherwise.
 
 ### GetObjectsOk
 
-`func (o *GetAccountInventory200Response) GetObjectsOk() (*[]map[string]*interface{}, bool)`
+`func (o *GetAccountInventory200Response) GetObjectsOk() (*[]GetAccountInventory200ResponseObjectsInner, bool)`
 
 GetObjectsOk returns a tuple with the Objects field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetObjects
 
-`func (o *GetAccountInventory200Response) SetObjects(v []map[string]*interface{})`
+`func (o *GetAccountInventory200Response) SetObjects(v []GetAccountInventory200ResponseObjectsInner)`
 
 SetObjects sets Objects field to given value.
 

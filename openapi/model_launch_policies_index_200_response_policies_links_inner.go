@@ -20,9 +20,9 @@ var _ MappedNullable = &LaunchPoliciesIndex200ResponsePoliciesLinksInner{}
 
 // LaunchPoliciesIndex200ResponsePoliciesLinksInner struct for LaunchPoliciesIndex200ResponsePoliciesLinksInner
 type LaunchPoliciesIndex200ResponsePoliciesLinksInner struct {
-	Active               bool           `json:"active"`
-	Label                string         `json:"label"`
 	Url                  NullableString `json:"url"`
+	Label                string         `json:"label"`
+	Active               bool           `json:"active"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,11 +32,11 @@ type _LaunchPoliciesIndex200ResponsePoliciesLinksInner LaunchPoliciesIndex200Res
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLaunchPoliciesIndex200ResponsePoliciesLinksInner(active bool, label string, url NullableString) *LaunchPoliciesIndex200ResponsePoliciesLinksInner {
+func NewLaunchPoliciesIndex200ResponsePoliciesLinksInner(url NullableString, label string, active bool) *LaunchPoliciesIndex200ResponsePoliciesLinksInner {
 	this := LaunchPoliciesIndex200ResponsePoliciesLinksInner{}
-	this.Active = active
-	this.Label = label
 	this.Url = url
+	this.Label = label
+	this.Active = active
 	return &this
 }
 
@@ -46,54 +46,6 @@ func NewLaunchPoliciesIndex200ResponsePoliciesLinksInner(active bool, label stri
 func NewLaunchPoliciesIndex200ResponsePoliciesLinksInnerWithDefaults() *LaunchPoliciesIndex200ResponsePoliciesLinksInner {
 	this := LaunchPoliciesIndex200ResponsePoliciesLinksInner{}
 	return &this
-}
-
-// GetActive returns the Active field value
-func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetActive() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Active
-}
-
-// GetActiveOk returns a tuple with the Active field value
-// and a boolean to check if the value has been set.
-func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetActiveOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Active, true
-}
-
-// SetActive sets field value
-func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) SetActive(v bool) {
-	o.Active = v
-}
-
-// GetLabel returns the Label field value
-func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetLabelOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) SetLabel(v string) {
-	o.Label = v
 }
 
 // GetUrl returns the Url field value
@@ -122,6 +74,54 @@ func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) SetUrl(v string) {
 	o.Url.Set(&v)
 }
 
+// GetLabel returns the Label field value
+func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetLabelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetActive returns the Active field value
+func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetActive() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value
+// and a boolean to check if the value has been set.
+func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) GetActiveOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Active, true
+}
+
+// SetActive sets field value
+func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) SetActive(v bool) {
+	o.Active = v
+}
+
 func (o LaunchPoliciesIndex200ResponsePoliciesLinksInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -132,9 +132,9 @@ func (o LaunchPoliciesIndex200ResponsePoliciesLinksInner) MarshalJSON() ([]byte,
 
 func (o LaunchPoliciesIndex200ResponsePoliciesLinksInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["active"] = o.Active
-	toSerialize["label"] = o.Label
 	toSerialize["url"] = o.Url.Get()
+	toSerialize["label"] = o.Label
+	toSerialize["active"] = o.Active
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -148,9 +148,9 @@ func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) UnmarshalJSON(data []
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"active",
-		"label",
 		"url",
+		"label",
+		"active",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -180,9 +180,9 @@ func (o *LaunchPoliciesIndex200ResponsePoliciesLinksInner) UnmarshalJSON(data []
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "active")
-		delete(additionalProperties, "label")
 		delete(additionalProperties, "url")
+		delete(additionalProperties, "label")
+		delete(additionalProperties, "active")
 		o.AdditionalProperties = additionalProperties
 	}
 

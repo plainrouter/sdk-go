@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **TargetEntity** | [**ActionProposalInputActionsInnerAnyOf4TargetEntity**](ActionProposalInputActionsInnerAnyOf4TargetEntity.md) |  | 
-**Params** | [**ActionProposalInputActionsInnerAnyOf13Params**](ActionProposalInputActionsInnerAnyOf13Params.md) |  | 
+**Params** | [**ActionProposalInputActionsInnerAnyOf8Params**](ActionProposalInputActionsInnerAnyOf8Params.md) |  | 
 **Rationale** | **string** |  | 
 **IdempotencyKey** | Pointer to **string** |  | [optional] 
 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewActionProposalInputActionsInner
 
-`func NewActionProposalInputActionsInner(type_ string, targetEntity ActionProposalInputActionsInnerAnyOf4TargetEntity, params ActionProposalInputActionsInnerAnyOf13Params, rationale string, ) *ActionProposalInputActionsInner`
+`func NewActionProposalInputActionsInner(type_ string, targetEntity ActionProposalInputActionsInnerAnyOf4TargetEntity, params ActionProposalInputActionsInnerAnyOf8Params, rationale string, ) *ActionProposalInputActionsInner`
 
 NewActionProposalInputActionsInner instantiates a new ActionProposalInputActionsInner object
 This constructor will assign default values to properties that have it defined,
@@ -71,20 +71,20 @@ SetTargetEntity sets TargetEntity field to given value.
 
 ### GetParams
 
-`func (o *ActionProposalInputActionsInner) GetParams() ActionProposalInputActionsInnerAnyOf13Params`
+`func (o *ActionProposalInputActionsInner) GetParams() ActionProposalInputActionsInnerAnyOf8Params`
 
 GetParams returns the Params field if non-nil, zero value otherwise.
 
 ### GetParamsOk
 
-`func (o *ActionProposalInputActionsInner) GetParamsOk() (*ActionProposalInputActionsInnerAnyOf13Params, bool)`
+`func (o *ActionProposalInputActionsInner) GetParamsOk() (*ActionProposalInputActionsInnerAnyOf8Params, bool)`
 
 GetParamsOk returns a tuple with the Params field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParams
 
-`func (o *ActionProposalInputActionsInner) SetParams(v ActionProposalInputActionsInnerAnyOf13Params)`
+`func (o *ActionProposalInputActionsInner) SetParams(v ActionProposalInputActionsInnerAnyOf8Params)`
 
 SetParams sets Params field to given value.
 

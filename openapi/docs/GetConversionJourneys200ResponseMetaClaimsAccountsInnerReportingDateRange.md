@@ -1,0 +1,93 @@
+# GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**From** | **string** |  | 
+**To** | **string** |  | 
+**Inclusive** | **bool** |  | 
+
+## Methods
+
+### NewGetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange
+
+`func NewGetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange(from string, to string, inclusive bool, ) *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange`
+
+NewGetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange instantiates a new GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange object
+This constructor will assign default values to properties that have it defined,
+and makes sure properties required by API are set, but the set of arguments
+will change when the set of required properties is changed
+
+### NewGetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRangeWithDefaults
+
+`func NewGetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRangeWithDefaults() *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange`
+
+NewGetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRangeWithDefaults instantiates a new GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange object
+This constructor will only assign default values to properties that have it defined,
+but it doesn't guarantee that properties required by API are set
+
+### GetFrom
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) GetFrom() string`
+
+GetFrom returns the From field if non-nil, zero value otherwise.
+
+### GetFromOk
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) GetFromOk() (*string, bool)`
+
+GetFromOk returns a tuple with the From field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFrom
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) SetFrom(v string)`
+
+SetFrom sets From field to given value.
+
+
+### GetTo
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) GetTo() string`
+
+GetTo returns the To field if non-nil, zero value otherwise.
+
+### GetToOk
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) GetToOk() (*string, bool)`
+
+GetToOk returns a tuple with the To field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTo
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) SetTo(v string)`
+
+SetTo sets To field to given value.
+
+
+### GetInclusive
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) GetInclusive() bool`
+
+GetInclusive returns the Inclusive field if non-nil, zero value otherwise.
+
+### GetInclusiveOk
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) GetInclusiveOk() (*bool, bool)`
+
+GetInclusiveOk returns a tuple with the Inclusive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInclusive
+
+`func (o *GetConversionJourneys200ResponseMetaClaimsAccountsInnerReportingDateRange) SetInclusive(v bool)`
+
+SetInclusive sets Inclusive field to given value.
+
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

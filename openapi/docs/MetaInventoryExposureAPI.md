@@ -96,7 +96,7 @@ Name | Type | Description  | Notes
 
 ## GetInventoryMetrics
 
-> GetInventoryMetrics200Response GetInventoryMetrics(ctx, workspace, accountId).StartDate(startDate).EndDate(endDate).CampaignId(campaignId).AdsetId(adsetId).AdId(adId).IncludeChanges(includeChanges).Limit(limit).Cursor(cursor).Execute()
+> GetInventoryMetrics200Response GetInventoryMetrics(ctx, workspace, accountId).StartDate(startDate).EndDate(endDate).CampaignId(campaignId).AdsetId(adsetId).AdId(adId).IncludeChanges(includeChanges).IncludeRevisions(includeRevisions).Limit(limit).Cursor(cursor).Execute()
 
 Compare Meta metrics with counted arrivals
 
@@ -124,12 +124,13 @@ func main() {
 	adsetId := "adsetId_example" // string |  (optional)
 	adId := "adId_example" // string |  (optional)
 	includeChanges := true // bool |  (optional)
+	includeRevisions := true // bool | Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false. (optional)
 	limit := int32(56) // int32 |  (optional)
 	cursor := "cursor_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MetaInventoryExposureAPI.GetInventoryMetrics(context.Background(), workspace, accountId).StartDate(startDate).EndDate(endDate).CampaignId(campaignId).AdsetId(adsetId).AdId(adId).IncludeChanges(includeChanges).Limit(limit).Cursor(cursor).Execute()
+	resp, r, err := apiClient.MetaInventoryExposureAPI.GetInventoryMetrics(context.Background(), workspace, accountId).StartDate(startDate).EndDate(endDate).CampaignId(campaignId).AdsetId(adsetId).AdId(adId).IncludeChanges(includeChanges).IncludeRevisions(includeRevisions).Limit(limit).Cursor(cursor).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetaInventoryExposureAPI.GetInventoryMetrics``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -163,6 +164,7 @@ Name | Type | Description  | Notes
  **adsetId** | **string** |  | 
  **adId** | **string** |  | 
  **includeChanges** | **bool** |  | 
+ **includeRevisions** | **bool** | Include revisions: what Meta changed on days already read in full, as old and new account totals per day. Default false. | 
  **limit** | **int32** |  | 
  **cursor** | **string** |  | 
 

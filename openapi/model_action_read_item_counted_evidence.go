@@ -20,14 +20,16 @@ var _ MappedNullable = &ActionReadItemCountedEvidence{}
 
 // ActionReadItemCountedEvidence Frozen proposal-time target figures over completed account-local dates. Purchase values are decimal strings in the account currency; counted values in other currencies are excluded and never converted. Null means figures were not captured. Display only; never an enforcement input.
 type ActionReadItemCountedEvidence struct {
-	Target               ActionReadItemCountedEvidenceTarget         `json:"target"`
-	CapturedAt           string                                      `json:"captured_at"`
-	Window               NullableActionReadItemCountedEvidenceWindow `json:"window"`
-	Currency             NullableString                              `json:"currency"`
-	CurrencyNote         string                                      `json:"currency_note"`
-	MetaReported         ActionReadItemCountedEvidenceMetaReported   `json:"meta_reported"`
-	Counted              ActionReadItemCountedEvidenceCounted        `json:"counted"`
-	Coverage             ActionReadItemCountedEvidenceCoverage       `json:"coverage"`
+	Target     ActionReadItemCountedEvidenceTarget         `json:"target"`
+	CapturedAt string                                      `json:"captured_at"`
+	Window     NullableActionReadItemCountedEvidenceWindow `json:"window"`
+	Currency   NullableString                              `json:"currency"`
+	// Meta reports inline link clicks and its attributed website purchases; Plainrouter counts arrivals and purchases it recorded, with purchases only from coverage.purchases.since. Money is in major units of the ad account currency; counted values in other currencies are not included.
+	CurrencyNote         string                                             `json:"currency_note"`
+	ConversionDefinition *ActionReadItemCountedEvidenceConversionDefinition `json:"conversion_definition,omitempty"`
+	MetaReported         ActionReadItemCountedEvidenceMetaReported          `json:"meta_reported"`
+	Counted              ActionReadItemCountedEvidenceCounted               `json:"counted"`
+	Coverage             ActionReadItemCountedEvidenceCoverage              `json:"coverage"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -182,6 +184,38 @@ func (o *ActionReadItemCountedEvidence) SetCurrencyNote(v string) {
 	o.CurrencyNote = v
 }
 
+// GetConversionDefinition returns the ConversionDefinition field value if set, zero value otherwise.
+func (o *ActionReadItemCountedEvidence) GetConversionDefinition() ActionReadItemCountedEvidenceConversionDefinition {
+	if o == nil || IsNil(o.ConversionDefinition) {
+		var ret ActionReadItemCountedEvidenceConversionDefinition
+		return ret
+	}
+	return *o.ConversionDefinition
+}
+
+// GetConversionDefinitionOk returns a tuple with the ConversionDefinition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActionReadItemCountedEvidence) GetConversionDefinitionOk() (*ActionReadItemCountedEvidenceConversionDefinition, bool) {
+	if o == nil || IsNil(o.ConversionDefinition) {
+		return nil, false
+	}
+	return o.ConversionDefinition, true
+}
+
+// HasConversionDefinition returns a boolean if a field has been set.
+func (o *ActionReadItemCountedEvidence) HasConversionDefinition() bool {
+	if o != nil && !IsNil(o.ConversionDefinition) {
+		return true
+	}
+
+	return false
+}
+
+// SetConversionDefinition gets a reference to the given ActionReadItemCountedEvidenceConversionDefinition and assigns it to the ConversionDefinition field.
+func (o *ActionReadItemCountedEvidence) SetConversionDefinition(v ActionReadItemCountedEvidenceConversionDefinition) {
+	o.ConversionDefinition = &v
+}
+
 // GetMetaReported returns the MetaReported field value
 func (o *ActionReadItemCountedEvidence) GetMetaReported() ActionReadItemCountedEvidenceMetaReported {
 	if o == nil {
@@ -269,6 +303,9 @@ func (o ActionReadItemCountedEvidence) ToMap() (map[string]interface{}, error) {
 	toSerialize["window"] = o.Window.Get()
 	toSerialize["currency"] = o.Currency.Get()
 	toSerialize["currency_note"] = o.CurrencyNote
+	if !IsNil(o.ConversionDefinition) {
+		toSerialize["conversion_definition"] = o.ConversionDefinition
+	}
 	toSerialize["meta_reported"] = o.MetaReported
 	toSerialize["counted"] = o.Counted
 	toSerialize["coverage"] = o.Coverage
@@ -327,6 +364,7 @@ func (o *ActionReadItemCountedEvidence) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "window")
 		delete(additionalProperties, "currency")
 		delete(additionalProperties, "currency_note")
+		delete(additionalProperties, "conversion_definition")
 		delete(additionalProperties, "meta_reported")
 		delete(additionalProperties, "counted")
 		delete(additionalProperties, "coverage")

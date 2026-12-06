@@ -50,6 +50,8 @@ type APIClient struct {
 
 	// API Services
 
+	ActionAuditExportApiAPI *ActionAuditExportApiAPIService
+
 	ActionDryRunApiAPI *ActionDryRunApiAPIService
 
 	ActionProposalApiAPI *ActionProposalApiAPIService
@@ -58,17 +60,17 @@ type APIClient struct {
 
 	ActionRuleApiAPI *ActionRuleApiAPIService
 
-	AdTestApiAPI *AdTestApiAPIService
-
 	AgentContextAPI *AgentContextAPIService
+
+	AttributionRecordAPI *AttributionRecordAPIService
 
 	CookieDeclarationAPI *CookieDeclarationAPIService
 
 	CreativeAPI *CreativeAPIService
 
-	DeploymentPlanAPI *DeploymentPlanAPIService
+	CredentialWorkspaceAPI *CredentialWorkspaceAPIService
 
-	DraftBatchFileImportAPI *DraftBatchFileImportAPIService
+	DeploymentPlanAPI *DeploymentPlanAPIService
 
 	EventAPI *EventAPIService
 
@@ -78,7 +80,7 @@ type APIClient struct {
 
 	OperationsAPI *OperationsAPIService
 
-	SandboxAPI *SandboxAPIService
+	SignalsExportAPI *SignalsExportAPIService
 }
 
 type service struct {
@@ -97,21 +99,22 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
+	c.ActionAuditExportApiAPI = (*ActionAuditExportApiAPIService)(&c.common)
 	c.ActionDryRunApiAPI = (*ActionDryRunApiAPIService)(&c.common)
 	c.ActionProposalApiAPI = (*ActionProposalApiAPIService)(&c.common)
 	c.ActionReadApiAPI = (*ActionReadApiAPIService)(&c.common)
 	c.ActionRuleApiAPI = (*ActionRuleApiAPIService)(&c.common)
-	c.AdTestApiAPI = (*AdTestApiAPIService)(&c.common)
 	c.AgentContextAPI = (*AgentContextAPIService)(&c.common)
+	c.AttributionRecordAPI = (*AttributionRecordAPIService)(&c.common)
 	c.CookieDeclarationAPI = (*CookieDeclarationAPIService)(&c.common)
 	c.CreativeAPI = (*CreativeAPIService)(&c.common)
+	c.CredentialWorkspaceAPI = (*CredentialWorkspaceAPIService)(&c.common)
 	c.DeploymentPlanAPI = (*DeploymentPlanAPIService)(&c.common)
-	c.DraftBatchFileImportAPI = (*DraftBatchFileImportAPIService)(&c.common)
 	c.EventAPI = (*EventAPIService)(&c.common)
 	c.LaunchPolicyAPI = (*LaunchPolicyAPIService)(&c.common)
 	c.MetaInventoryExposureAPI = (*MetaInventoryExposureAPIService)(&c.common)
 	c.OperationsAPI = (*OperationsAPIService)(&c.common)
-	c.SandboxAPI = (*SandboxAPIService)(&c.common)
+	c.SignalsExportAPI = (*SignalsExportAPIService)(&c.common)
 
 	return c
 }

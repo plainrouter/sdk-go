@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **TargetEntityType** | **string** |  | 
 **TargetEntityId** | **string** |  | 
 **TargetEntityName** | **NullableString** |  | 
+**AutomationContext** | Pointer to **map[string]interface{}** | Frozen automation turn-on authorization, revision, check, slot, item, condition snapshot hash, freshness and operation key. Present for automation runs. | [optional] 
+**CopyResult** | Pointer to [**NullableActionCopyResult**](ActionCopyResult.md) |  | [optional] 
 **CountedEvidence** | Pointer to [**NullableActionReadItemCountedEvidence**](ActionReadItemCountedEvidence.md) |  | [optional] 
 **Params** | **interface{}** |  | 
 **Rationale** | **string** |  | 
@@ -193,6 +195,66 @@ SetTargetEntityName sets TargetEntityName field to given value.
 `func (o *ActionReadItem) UnsetTargetEntityName()`
 
 UnsetTargetEntityName ensures that no value is present for TargetEntityName, not even an explicit nil
+### GetAutomationContext
+
+`func (o *ActionReadItem) GetAutomationContext() map[string]*interface{}`
+
+GetAutomationContext returns the AutomationContext field if non-nil, zero value otherwise.
+
+### GetAutomationContextOk
+
+`func (o *ActionReadItem) GetAutomationContextOk() (*map[string]*interface{}, bool)`
+
+GetAutomationContextOk returns a tuple with the AutomationContext field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutomationContext
+
+`func (o *ActionReadItem) SetAutomationContext(v map[string]*interface{})`
+
+SetAutomationContext sets AutomationContext field to given value.
+
+### HasAutomationContext
+
+`func (o *ActionReadItem) HasAutomationContext() bool`
+
+HasAutomationContext returns a boolean if a field has been set.
+
+### GetCopyResult
+
+`func (o *ActionReadItem) GetCopyResult() ActionCopyResult`
+
+GetCopyResult returns the CopyResult field if non-nil, zero value otherwise.
+
+### GetCopyResultOk
+
+`func (o *ActionReadItem) GetCopyResultOk() (*ActionCopyResult, bool)`
+
+GetCopyResultOk returns a tuple with the CopyResult field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCopyResult
+
+`func (o *ActionReadItem) SetCopyResult(v ActionCopyResult)`
+
+SetCopyResult sets CopyResult field to given value.
+
+### HasCopyResult
+
+`func (o *ActionReadItem) HasCopyResult() bool`
+
+HasCopyResult returns a boolean if a field has been set.
+
+### SetCopyResultNil
+
+`func (o *ActionReadItem) SetCopyResultNil(b bool)`
+
+ SetCopyResultNil sets the value for CopyResult to be an explicit nil
+
+### UnsetCopyResult
+`func (o *ActionReadItem) UnsetCopyResult()`
+
+UnsetCopyResult ensures that no value is present for CopyResult, not even an explicit nil
 ### GetCountedEvidence
 
 `func (o *ActionReadItem) GetCountedEvidence() ActionReadItemCountedEvidence`

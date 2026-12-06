@@ -30,7 +30,7 @@ import (
 
 func main() {
 	workspace := int32(56) // int32 | The workspace ID
-	actionProposalInput := *openapiclient.NewActionProposalInput([]openapiclient.ActionProposalInputActionsInner{*openapiclient.NewActionProposalInputActionsInner("Type_example", *openapiclient.NewActionProposalInputActionsInnerAnyOf4TargetEntity("Type_example", "Id_example"), *openapiclient.NewActionProposalInputActionsInnerAnyOf13Params("AssetId_example", "Status_example"), "Rationale_example")}, "Rationale_example", "IdempotencyKey_example", []openapiclient.ActionProposalInputEvidenceInner{*openapiclient.NewActionProposalInputEvidenceInner("SourceTool_example", []string{"FieldsUsed_example"})}, "TargetSource_example") // ActionProposalInput | 
+	actionProposalInput := *openapiclient.NewActionProposalInput([]openapiclient.ActionProposalInputActionsInner{*openapiclient.NewActionProposalInputActionsInner("Type_example", *openapiclient.NewActionProposalInputActionsInnerAnyOf4TargetEntity("Type_example", "Id_example"), *openapiclient.NewActionProposalInputActionsInnerAnyOf8Params("AssetId_example", "Status_example"), "Rationale_example")}, "Rationale_example", "IdempotencyKey_example", []openapiclient.ActionProposalInputEvidenceInner{*openapiclient.NewActionProposalInputEvidenceInner("SourceTool_example", []string{"FieldsUsed_example"})}, "TargetSource_example") // ActionProposalInput | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

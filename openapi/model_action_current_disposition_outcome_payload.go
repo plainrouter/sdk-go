@@ -18,7 +18,7 @@ import (
 // checks if the ActionCurrentDispositionOutcomePayload type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ActionCurrentDispositionOutcomePayload{}
 
-// ActionCurrentDispositionOutcomePayload Write-once outcome. Management comparisons use PlainRouter counted arrivals and Inventory spend. Resume compares the target after the change with the rest of the same account over those same days. Pause is not judged. Missing data never yields a verdict. Other action types retain their existing payloads.
+// ActionCurrentDispositionOutcomePayload Write-once outcome. Management comparisons use Plainrouter counted arrivals and Inventory spend. Resume compares the target after the change with the rest of the same account over those same days. Pause is not judged. Missing data never yields a verdict. Other action types retain their existing payloads.
 type ActionCurrentDispositionOutcomePayload struct {
 	Status               *string                                         `json:"status,omitempty"`
 	ObservedAt           *time.Time                                      `json:"observed_at,omitempty"`

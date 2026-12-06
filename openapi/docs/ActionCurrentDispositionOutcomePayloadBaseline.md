@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **Days** | Pointer to **[]string** | Three whole days in the ad account timezone; excludes the change day. | [optional] 
 **Currency** | Pointer to **string** |  | [optional] 
 **Timezone** | Pointer to **string** |  | [optional] 
-**SpendMinor** | Pointer to **string** | Decimal spend in ISO currency minor units; null when daily mirror data is missing. | [optional] 
-**CountedArrivals** | Pointer to **int32** | Arrivals counted by PlainRouter through Signals, never provider conversions. | [optional] 
+**SpendMinor** | Pointer to **string** | Decimal spend in ISO currency subunits; null when spend is unavailable, including missing daily mirror data or a currency without an ISO subunit. | [optional] 
+**CountedArrivals** | Pointer to **int32** | Arrivals counted by Plainrouter through Signals, never provider conversions. | [optional] 
 **CostPerCountedArrivalMinor** | Pointer to **string** | Spend divided by counted arrivals, in ISO currency minor units, displayed to six decimal places. | [optional] 
 
 ## Methods

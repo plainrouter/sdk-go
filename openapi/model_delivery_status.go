@@ -32,6 +32,7 @@ const (
 	DELIVERYSTATUS_SKIPPED_CONSENT          DeliveryStatus = "skipped:consent"
 	DELIVERYSTATUS_SKIPPED_NO_DESTINATION   DeliveryStatus = "skipped:no_destination"
 	DELIVERYSTATUS_SKIPPED_DUPLICATE        DeliveryStatus = "skipped:duplicate"
+	DELIVERYSTATUS_SKIPPED_LIFECYCLE        DeliveryStatus = "skipped:lifecycle"
 	DELIVERYSTATUS_UNKNOWN_DEFAULT_OPEN_API DeliveryStatus = "unknown_default_open_api"
 )
 
@@ -49,6 +50,7 @@ var AllowedDeliveryStatusEnumValues = []DeliveryStatus{
 	"skipped:consent",
 	"skipped:no_destination",
 	"skipped:duplicate",
+	"skipped:lifecycle",
 	"unknown_default_open_api",
 }
 

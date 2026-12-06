@@ -21,6 +21,7 @@ var _ MappedNullable = &ActionProposalInputEvidenceInner{}
 
 // ActionProposalInputEvidenceInner struct for ActionProposalInputEvidenceInner
 type ActionProposalInputEvidenceInner struct {
+	// Evidence source name. staged-asset-manifest is the server-held manifest of a staged upload. Cite it with action_index set to the upload_asset action whose staged_asset_id and content_sha256 it matches. It is not a callable tool.
 	SourceTool  string   `json:"source_tool"`
 	FieldsUsed  []string `json:"fields_used"`
 	ActionIndex *int32   `json:"action_index,omitempty"`

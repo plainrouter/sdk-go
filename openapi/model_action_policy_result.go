@@ -21,13 +21,14 @@ var _ MappedNullable = &ActionPolicyResult{}
 
 // ActionPolicyResult struct for ActionPolicyResult
 type ActionPolicyResult struct {
-	Id                   string        `json:"id"`
-	PolicyId             string        `json:"policy_id"`
-	PolicyVersion        int32         `json:"policy_version"`
-	Phase                string        `json:"phase"`
-	Outcome              string        `json:"outcome"`
-	Reasons              []string      `json:"reasons"`
-	ReasonDetails        []string      `json:"reason_details"`
+	Id            string   `json:"id"`
+	PolicyId      string   `json:"policy_id"`
+	PolicyVersion int32    `json:"policy_version"`
+	Phase         string   `json:"phase"`
+	Outcome       string   `json:"outcome"`
+	Reasons       []string `json:"reasons"`
+	ReasonDetails []string `json:"reason_details"`
+	// Requested daily budget in Meta budget units for the account currency: whole units for CLP, COP, CRC, HUF, IDR, ISK, JPY, KRW, PYG, TWD and VND, and hundredths of a unit for every other currency Meta lists, including BHD and JOD. Null for other action types.
 	RequestedMinor       NullableInt32 `json:"requested_minor"`
 	EvaluatedAt          time.Time     `json:"evaluated_at"`
 	AdditionalProperties map[string]interface{}

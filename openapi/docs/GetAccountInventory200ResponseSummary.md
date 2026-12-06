@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Total** | Pointer to **int32** |  | [optional] 
-**ByLevel** | Pointer to **map[string]int32** |  | [optional] 
+**Total** | **int32** |  | 
+**ByLevel** | **map[string]int32** |  | 
+**TagCoverage** | [**GetAccountInventory200ResponseSummaryTagCoverage**](GetAccountInventory200ResponseSummaryTagCoverage.md) |  | 
 
 ## Methods
 
 ### NewGetAccountInventory200ResponseSummary
 
-`func NewGetAccountInventory200ResponseSummary() *GetAccountInventory200ResponseSummary`
+`func NewGetAccountInventory200ResponseSummary(total int32, byLevel map[string]int32, tagCoverage GetAccountInventory200ResponseSummaryTagCoverage, ) *GetAccountInventory200ResponseSummary`
 
 NewGetAccountInventory200ResponseSummary instantiates a new GetAccountInventory200ResponseSummary object
 This constructor will assign default values to properties that have it defined,
@@ -45,11 +46,6 @@ and a boolean to check if the value has been set.
 
 SetTotal sets Total field to given value.
 
-### HasTotal
-
-`func (o *GetAccountInventory200ResponseSummary) HasTotal() bool`
-
-HasTotal returns a boolean if a field has been set.
 
 ### GetByLevel
 
@@ -70,11 +66,26 @@ and a boolean to check if the value has been set.
 
 SetByLevel sets ByLevel field to given value.
 
-### HasByLevel
 
-`func (o *GetAccountInventory200ResponseSummary) HasByLevel() bool`
+### GetTagCoverage
 
-HasByLevel returns a boolean if a field has been set.
+`func (o *GetAccountInventory200ResponseSummary) GetTagCoverage() GetAccountInventory200ResponseSummaryTagCoverage`
+
+GetTagCoverage returns the TagCoverage field if non-nil, zero value otherwise.
+
+### GetTagCoverageOk
+
+`func (o *GetAccountInventory200ResponseSummary) GetTagCoverageOk() (*GetAccountInventory200ResponseSummaryTagCoverage, bool)`
+
+GetTagCoverageOk returns a tuple with the TagCoverage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTagCoverage
+
+`func (o *GetAccountInventory200ResponseSummary) SetTagCoverage(v GetAccountInventory200ResponseSummaryTagCoverage)`
+
+SetTagCoverage sets TagCoverage field to given value.
+
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

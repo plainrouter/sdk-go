@@ -4,14 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Coverage** | [**GetInventoryMetrics200ResponseCoverage**](GetInventoryMetrics200ResponseCoverage.md) |  | 
+**BasisNote** | **string** |  | 
 **Account** | [**GetInventoryMetrics200ResponseAccount**](GetInventoryMetrics200ResponseAccount.md) |  | 
 **Sync** | [**GetInventoryMetrics200ResponseSync**](GetInventoryMetrics200ResponseSync.md) |  | 
 **Staleness** | [**GetInventoryMetrics200ResponseStaleness**](GetInventoryMetrics200ResponseStaleness.md) |  | 
 **Metrics** | [**[]GetInventoryMetrics200ResponseMetricsInner**](GetInventoryMetrics200ResponseMetricsInner.md) |  | 
 **Changes** | [**[]GetInventoryMetrics200ResponseChangesInner**](GetInventoryMetrics200ResponseChangesInner.md) |  | 
-**EffectiveRange** | [**NullableGetInventoryMetrics200ResponseEffectiveRange**](GetInventoryMetrics200ResponseEffectiveRange.md) |  | 
+**Activities** | [**[]GetInventoryMetrics200ResponseActivitiesInner**](GetInventoryMetrics200ResponseActivitiesInner.md) |  | 
+**ActivityHistory** | [**NullableGetInventoryMetrics200ResponseCoverageMetaActivity**](GetInventoryMetrics200ResponseCoverageMetaActivity.md) |  | 
+**EffectiveRange** | [**NullableGetInventoryMetrics200ResponseCoverageMetaActivityGapWindow**](GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow.md) |  | 
 **ObjectMetrics** | [**[]GetInventoryMetrics200ResponseObjectMetricsInner**](GetInventoryMetrics200ResponseObjectMetricsInner.md) |  | 
 **UnmatchedArrivals** | **NullableInt32** |  | 
+**Revisions** | Pointer to [**GetInventoryMetrics200ResponseRevisions**](GetInventoryMetrics200ResponseRevisions.md) |  | [optional] 
 **Pagination** | Pointer to [**map[string]GetInventoryMetrics200ResponsePaginationValue**](GetInventoryMetrics200ResponsePaginationValue.md) |  | [optional] 
 **NextCursor** | Pointer to **NullableString** |  | [optional] 
 
@@ -19,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewGetInventoryMetrics200Response
 
-`func NewGetInventoryMetrics200Response(account GetInventoryMetrics200ResponseAccount, sync GetInventoryMetrics200ResponseSync, staleness GetInventoryMetrics200ResponseStaleness, metrics []GetInventoryMetrics200ResponseMetricsInner, changes []GetInventoryMetrics200ResponseChangesInner, effectiveRange NullableGetInventoryMetrics200ResponseEffectiveRange, objectMetrics []GetInventoryMetrics200ResponseObjectMetricsInner, unmatchedArrivals NullableInt32, ) *GetInventoryMetrics200Response`
+`func NewGetInventoryMetrics200Response(coverage GetInventoryMetrics200ResponseCoverage, basisNote string, account GetInventoryMetrics200ResponseAccount, sync GetInventoryMetrics200ResponseSync, staleness GetInventoryMetrics200ResponseStaleness, metrics []GetInventoryMetrics200ResponseMetricsInner, changes []GetInventoryMetrics200ResponseChangesInner, activities []GetInventoryMetrics200ResponseActivitiesInner, activityHistory NullableGetInventoryMetrics200ResponseCoverageMetaActivity, effectiveRange NullableGetInventoryMetrics200ResponseCoverageMetaActivityGapWindow, objectMetrics []GetInventoryMetrics200ResponseObjectMetricsInner, unmatchedArrivals NullableInt32, ) *GetInventoryMetrics200Response`
 
 NewGetInventoryMetrics200Response instantiates a new GetInventoryMetrics200Response object
 This constructor will assign default values to properties that have it defined,
@@ -33,6 +38,46 @@ will change when the set of required properties is changed
 NewGetInventoryMetrics200ResponseWithDefaults instantiates a new GetInventoryMetrics200Response object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCoverage
+
+`func (o *GetInventoryMetrics200Response) GetCoverage() GetInventoryMetrics200ResponseCoverage`
+
+GetCoverage returns the Coverage field if non-nil, zero value otherwise.
+
+### GetCoverageOk
+
+`func (o *GetInventoryMetrics200Response) GetCoverageOk() (*GetInventoryMetrics200ResponseCoverage, bool)`
+
+GetCoverageOk returns a tuple with the Coverage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoverage
+
+`func (o *GetInventoryMetrics200Response) SetCoverage(v GetInventoryMetrics200ResponseCoverage)`
+
+SetCoverage sets Coverage field to given value.
+
+
+### GetBasisNote
+
+`func (o *GetInventoryMetrics200Response) GetBasisNote() string`
+
+GetBasisNote returns the BasisNote field if non-nil, zero value otherwise.
+
+### GetBasisNoteOk
+
+`func (o *GetInventoryMetrics200Response) GetBasisNoteOk() (*string, bool)`
+
+GetBasisNoteOk returns a tuple with the BasisNote field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBasisNote
+
+`func (o *GetInventoryMetrics200Response) SetBasisNote(v string)`
+
+SetBasisNote sets BasisNote field to given value.
+
 
 ### GetAccount
 
@@ -134,22 +179,72 @@ and a boolean to check if the value has been set.
 SetChanges sets Changes field to given value.
 
 
+### GetActivities
+
+`func (o *GetInventoryMetrics200Response) GetActivities() []GetInventoryMetrics200ResponseActivitiesInner`
+
+GetActivities returns the Activities field if non-nil, zero value otherwise.
+
+### GetActivitiesOk
+
+`func (o *GetInventoryMetrics200Response) GetActivitiesOk() (*[]GetInventoryMetrics200ResponseActivitiesInner, bool)`
+
+GetActivitiesOk returns a tuple with the Activities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActivities
+
+`func (o *GetInventoryMetrics200Response) SetActivities(v []GetInventoryMetrics200ResponseActivitiesInner)`
+
+SetActivities sets Activities field to given value.
+
+
+### GetActivityHistory
+
+`func (o *GetInventoryMetrics200Response) GetActivityHistory() GetInventoryMetrics200ResponseCoverageMetaActivity`
+
+GetActivityHistory returns the ActivityHistory field if non-nil, zero value otherwise.
+
+### GetActivityHistoryOk
+
+`func (o *GetInventoryMetrics200Response) GetActivityHistoryOk() (*GetInventoryMetrics200ResponseCoverageMetaActivity, bool)`
+
+GetActivityHistoryOk returns a tuple with the ActivityHistory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActivityHistory
+
+`func (o *GetInventoryMetrics200Response) SetActivityHistory(v GetInventoryMetrics200ResponseCoverageMetaActivity)`
+
+SetActivityHistory sets ActivityHistory field to given value.
+
+
+### SetActivityHistoryNil
+
+`func (o *GetInventoryMetrics200Response) SetActivityHistoryNil(b bool)`
+
+ SetActivityHistoryNil sets the value for ActivityHistory to be an explicit nil
+
+### UnsetActivityHistory
+`func (o *GetInventoryMetrics200Response) UnsetActivityHistory()`
+
+UnsetActivityHistory ensures that no value is present for ActivityHistory, not even an explicit nil
 ### GetEffectiveRange
 
-`func (o *GetInventoryMetrics200Response) GetEffectiveRange() GetInventoryMetrics200ResponseEffectiveRange`
+`func (o *GetInventoryMetrics200Response) GetEffectiveRange() GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow`
 
 GetEffectiveRange returns the EffectiveRange field if non-nil, zero value otherwise.
 
 ### GetEffectiveRangeOk
 
-`func (o *GetInventoryMetrics200Response) GetEffectiveRangeOk() (*GetInventoryMetrics200ResponseEffectiveRange, bool)`
+`func (o *GetInventoryMetrics200Response) GetEffectiveRangeOk() (*GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow, bool)`
 
 GetEffectiveRangeOk returns a tuple with the EffectiveRange field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEffectiveRange
 
-`func (o *GetInventoryMetrics200Response) SetEffectiveRange(v GetInventoryMetrics200ResponseEffectiveRange)`
+`func (o *GetInventoryMetrics200Response) SetEffectiveRange(v GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow)`
 
 SetEffectiveRange sets EffectiveRange field to given value.
 
@@ -214,6 +309,31 @@ SetUnmatchedArrivals sets UnmatchedArrivals field to given value.
 `func (o *GetInventoryMetrics200Response) UnsetUnmatchedArrivals()`
 
 UnsetUnmatchedArrivals ensures that no value is present for UnmatchedArrivals, not even an explicit nil
+### GetRevisions
+
+`func (o *GetInventoryMetrics200Response) GetRevisions() GetInventoryMetrics200ResponseRevisions`
+
+GetRevisions returns the Revisions field if non-nil, zero value otherwise.
+
+### GetRevisionsOk
+
+`func (o *GetInventoryMetrics200Response) GetRevisionsOk() (*GetInventoryMetrics200ResponseRevisions, bool)`
+
+GetRevisionsOk returns a tuple with the Revisions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRevisions
+
+`func (o *GetInventoryMetrics200Response) SetRevisions(v GetInventoryMetrics200ResponseRevisions)`
+
+SetRevisions sets Revisions field to given value.
+
+### HasRevisions
+
+`func (o *GetInventoryMetrics200Response) HasRevisions() bool`
+
+HasRevisions returns a boolean if a field has been set.
+
 ### GetPagination
 
 `func (o *GetInventoryMetrics200Response) GetPagination() map[string]GetInventoryMetrics200ResponsePaginationValue`

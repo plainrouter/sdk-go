@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **Outcome** | **string** |  | 
 **Reasons** | **[]string** |  | 
 **ReasonDetails** | **[]string** |  | 
-**RequestedMinor** | **NullableInt32** |  | 
+**RequestedMinor** | **NullableInt32** | Requested daily budget in Meta budget units for the account currency: whole units for CLP, COP, CRC, HUF, IDR, ISK, JPY, KRW, PYG, TWD and VND, and hundredths of a unit for every other currency Meta lists, including BHD and JOD. Null for other action types. | 
 **EvaluatedAt** | **time.Time** |  | 
 
 ## Methods

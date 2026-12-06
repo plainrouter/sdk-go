@@ -20,7 +20,7 @@ var _ MappedNullable = &ActionDecisionReceiptRead{}
 
 // ActionDecisionReceiptRead struct for ActionDecisionReceiptRead
 type ActionDecisionReceiptRead struct {
-	Document             map[string]*interface{}             `json:"document"`
+	Document             ActionDecisionReceiptReadDocument   `json:"document"`
 	DocumentSha256       string                              `json:"document_sha256"`
 	ChainEntry           ActionDecisionReceiptReadChainEntry `json:"chain_entry"`
 	Disposition          ActionCurrentDisposition            `json:"disposition"`
@@ -33,7 +33,7 @@ type _ActionDecisionReceiptRead ActionDecisionReceiptRead
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewActionDecisionReceiptRead(document map[string]*interface{}, documentSha256 string, chainEntry ActionDecisionReceiptReadChainEntry, disposition ActionCurrentDisposition) *ActionDecisionReceiptRead {
+func NewActionDecisionReceiptRead(document ActionDecisionReceiptReadDocument, documentSha256 string, chainEntry ActionDecisionReceiptReadChainEntry, disposition ActionCurrentDisposition) *ActionDecisionReceiptRead {
 	this := ActionDecisionReceiptRead{}
 	this.Document = document
 	this.DocumentSha256 = documentSha256
@@ -51,9 +51,9 @@ func NewActionDecisionReceiptReadWithDefaults() *ActionDecisionReceiptRead {
 }
 
 // GetDocument returns the Document field value
-func (o *ActionDecisionReceiptRead) GetDocument() map[string]*interface{} {
+func (o *ActionDecisionReceiptRead) GetDocument() ActionDecisionReceiptReadDocument {
 	if o == nil {
-		var ret map[string]*interface{}
+		var ret ActionDecisionReceiptReadDocument
 		return ret
 	}
 
@@ -62,15 +62,15 @@ func (o *ActionDecisionReceiptRead) GetDocument() map[string]*interface{} {
 
 // GetDocumentOk returns a tuple with the Document field value
 // and a boolean to check if the value has been set.
-func (o *ActionDecisionReceiptRead) GetDocumentOk() (map[string]*interface{}, bool) {
+func (o *ActionDecisionReceiptRead) GetDocumentOk() (*ActionDecisionReceiptReadDocument, bool) {
 	if o == nil {
-		return map[string]*interface{}{}, false
+		return nil, false
 	}
-	return o.Document, true
+	return &o.Document, true
 }
 
 // SetDocument sets field value
-func (o *ActionDecisionReceiptRead) SetDocument(v map[string]*interface{}) {
+func (o *ActionDecisionReceiptRead) SetDocument(v ActionDecisionReceiptReadDocument) {
 	o.Document = v
 }
 

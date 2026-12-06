@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**LaunchCreativesIndex**](CreativeAPI.md#LaunchCreativesIndex) | **Get** /workspaces/{workspace}/admin/creatives | List workspace creatives
 [**LaunchCreativesShow**](CreativeAPI.md#LaunchCreativesShow) | **Get** /workspaces/{workspace}/admin/creatives/{creative} | Read a workspace creative
 [**LaunchCreativesStatus**](CreativeAPI.md#LaunchCreativesStatus) | **Patch** /workspaces/{workspace}/admin/creatives/{creative}/status | Update a workspace creative status
+[**ShowCreativeUrlImport**](CreativeAPI.md#ShowCreativeUrlImport) | **Get** /workspaces/{workspace}/admin/creatives/imports/{import} | Read a creative URL import
 [**StoreCreative**](CreativeAPI.md#StoreCreative) | **Post** /workspaces/{workspace}/admin/creatives | Upload a creative
 [**StoreCreativeFromUrl**](CreativeAPI.md#StoreCreativeFromUrl) | **Post** /workspaces/{workspace}/admin/creatives/from-url | Store a creative from a URL
 
@@ -236,6 +237,79 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ShowCreativeUrlImport
+
+> CreativeUrlImportRead ShowCreativeUrlImport(ctx, workspace, import_).Execute()
+
+Read a creative URL import
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/plainrouter/sdk-go/openapi"
+)
+
+func main() {
+	workspace := int32(56) // int32 | The workspace ID
+	import_ := "import__example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CreativeAPI.ShowCreativeUrlImport(context.Background(), workspace, import_).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CreativeAPI.ShowCreativeUrlImport``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ShowCreativeUrlImport`: CreativeUrlImportRead
+	fmt.Fprintf(os.Stdout, "Response from `CreativeAPI.ShowCreativeUrlImport`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**workspace** | **int32** | The workspace ID | 
+**import_** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiShowCreativeUrlImportRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**CreativeUrlImportRead**](CreativeUrlImportRead.md)
+
+### Authorization
+
+[workspaceSecret](../README.md#workspaceSecret)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## StoreCreative
 
 > CreativeIntakeRead StoreCreative(ctx, workspace).File(file).Tags(tags).SourceRef(sourceRef).Execute()
@@ -314,7 +388,7 @@ Name | Type | Description  | Notes
 
 ## StoreCreativeFromUrl
 
-> CreativeIntakeRead StoreCreativeFromUrl(ctx, workspace).StoreCreativeFromUrlRequest(storeCreativeFromUrlRequest).Execute()
+> CreativeUrlImportRead StoreCreativeFromUrl(ctx, workspace).StoreCreativeFromUrlRequest(storeCreativeFromUrlRequest).Execute()
 
 Store a creative from a URL
 
@@ -343,7 +417,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `CreativeAPI.StoreCreativeFromUrl``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `StoreCreativeFromUrl`: CreativeIntakeRead
+	// response from `StoreCreativeFromUrl`: CreativeUrlImportRead
 	fmt.Fprintf(os.Stdout, "Response from `CreativeAPI.StoreCreativeFromUrl`: %v\n", resp)
 }
 ```
@@ -368,7 +442,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreativeIntakeRead**](CreativeIntakeRead.md)
+[**CreativeUrlImportRead**](CreativeUrlImportRead.md)
 
 ### Authorization
 

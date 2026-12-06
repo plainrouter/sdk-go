@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **InlineLinkClicks** | **int32** |  | 
 **Actions** | **interface{}** |  | 
 **ActionValues** | **interface{}** |  | 
-**FetchedAt** | **NullableString** |  | 
+**FetchedAt** | **NullableString** | When this row was last written from Meta. Freshness is reported by staleness, not this field. | 
 **Arrivals** | **NullableInt32** |  | 
 **CreativeId** | **NullableString** |  | 
 **Generator** | **NullableString** |  | 

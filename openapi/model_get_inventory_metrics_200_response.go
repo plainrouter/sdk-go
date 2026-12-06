@@ -20,16 +20,21 @@ var _ MappedNullable = &GetInventoryMetrics200Response{}
 
 // GetInventoryMetrics200Response struct for GetInventoryMetrics200Response
 type GetInventoryMetrics200Response struct {
-	Account              GetInventoryMetrics200ResponseAccount                    `json:"account"`
-	Sync                 GetInventoryMetrics200ResponseSync                       `json:"sync"`
-	Staleness            GetInventoryMetrics200ResponseStaleness                  `json:"staleness"`
-	Metrics              []GetInventoryMetrics200ResponseMetricsInner             `json:"metrics"`
-	Changes              []GetInventoryMetrics200ResponseChangesInner             `json:"changes"`
-	EffectiveRange       NullableGetInventoryMetrics200ResponseEffectiveRange     `json:"effective_range"`
-	ObjectMetrics        []GetInventoryMetrics200ResponseObjectMetricsInner       `json:"object_metrics"`
-	UnmatchedArrivals    NullableInt32                                            `json:"unmatched_arrivals"`
-	Pagination           map[string]GetInventoryMetrics200ResponsePaginationValue `json:"pagination,omitempty"`
-	NextCursor           NullableString                                           `json:"next_cursor,omitempty"`
+	Coverage             GetInventoryMetrics200ResponseCoverage                              `json:"coverage"`
+	BasisNote            string                                                              `json:"basis_note"`
+	Account              GetInventoryMetrics200ResponseAccount                               `json:"account"`
+	Sync                 GetInventoryMetrics200ResponseSync                                  `json:"sync"`
+	Staleness            GetInventoryMetrics200ResponseStaleness                             `json:"staleness"`
+	Metrics              []GetInventoryMetrics200ResponseMetricsInner                        `json:"metrics"`
+	Changes              []GetInventoryMetrics200ResponseChangesInner                        `json:"changes"`
+	Activities           []GetInventoryMetrics200ResponseActivitiesInner                     `json:"activities"`
+	ActivityHistory      NullableGetInventoryMetrics200ResponseCoverageMetaActivity          `json:"activity_history"`
+	EffectiveRange       NullableGetInventoryMetrics200ResponseCoverageMetaActivityGapWindow `json:"effective_range"`
+	ObjectMetrics        []GetInventoryMetrics200ResponseObjectMetricsInner                  `json:"object_metrics"`
+	UnmatchedArrivals    NullableInt32                                                       `json:"unmatched_arrivals"`
+	Revisions            *GetInventoryMetrics200ResponseRevisions                            `json:"revisions,omitempty"`
+	Pagination           map[string]GetInventoryMetrics200ResponsePaginationValue            `json:"pagination,omitempty"`
+	NextCursor           NullableString                                                      `json:"next_cursor,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,13 +44,17 @@ type _GetInventoryMetrics200Response GetInventoryMetrics200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetInventoryMetrics200Response(account GetInventoryMetrics200ResponseAccount, sync GetInventoryMetrics200ResponseSync, staleness GetInventoryMetrics200ResponseStaleness, metrics []GetInventoryMetrics200ResponseMetricsInner, changes []GetInventoryMetrics200ResponseChangesInner, effectiveRange NullableGetInventoryMetrics200ResponseEffectiveRange, objectMetrics []GetInventoryMetrics200ResponseObjectMetricsInner, unmatchedArrivals NullableInt32) *GetInventoryMetrics200Response {
+func NewGetInventoryMetrics200Response(coverage GetInventoryMetrics200ResponseCoverage, basisNote string, account GetInventoryMetrics200ResponseAccount, sync GetInventoryMetrics200ResponseSync, staleness GetInventoryMetrics200ResponseStaleness, metrics []GetInventoryMetrics200ResponseMetricsInner, changes []GetInventoryMetrics200ResponseChangesInner, activities []GetInventoryMetrics200ResponseActivitiesInner, activityHistory NullableGetInventoryMetrics200ResponseCoverageMetaActivity, effectiveRange NullableGetInventoryMetrics200ResponseCoverageMetaActivityGapWindow, objectMetrics []GetInventoryMetrics200ResponseObjectMetricsInner, unmatchedArrivals NullableInt32) *GetInventoryMetrics200Response {
 	this := GetInventoryMetrics200Response{}
+	this.Coverage = coverage
+	this.BasisNote = basisNote
 	this.Account = account
 	this.Sync = sync
 	this.Staleness = staleness
 	this.Metrics = metrics
 	this.Changes = changes
+	this.Activities = activities
+	this.ActivityHistory = activityHistory
 	this.EffectiveRange = effectiveRange
 	this.ObjectMetrics = objectMetrics
 	this.UnmatchedArrivals = unmatchedArrivals
@@ -58,6 +67,54 @@ func NewGetInventoryMetrics200Response(account GetInventoryMetrics200ResponseAcc
 func NewGetInventoryMetrics200ResponseWithDefaults() *GetInventoryMetrics200Response {
 	this := GetInventoryMetrics200Response{}
 	return &this
+}
+
+// GetCoverage returns the Coverage field value
+func (o *GetInventoryMetrics200Response) GetCoverage() GetInventoryMetrics200ResponseCoverage {
+	if o == nil {
+		var ret GetInventoryMetrics200ResponseCoverage
+		return ret
+	}
+
+	return o.Coverage
+}
+
+// GetCoverageOk returns a tuple with the Coverage field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryMetrics200Response) GetCoverageOk() (*GetInventoryMetrics200ResponseCoverage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Coverage, true
+}
+
+// SetCoverage sets field value
+func (o *GetInventoryMetrics200Response) SetCoverage(v GetInventoryMetrics200ResponseCoverage) {
+	o.Coverage = v
+}
+
+// GetBasisNote returns the BasisNote field value
+func (o *GetInventoryMetrics200Response) GetBasisNote() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BasisNote
+}
+
+// GetBasisNoteOk returns a tuple with the BasisNote field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryMetrics200Response) GetBasisNoteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.BasisNote, true
+}
+
+// SetBasisNote sets field value
+func (o *GetInventoryMetrics200Response) SetBasisNote(v string) {
+	o.BasisNote = v
 }
 
 // GetAccount returns the Account field value
@@ -180,11 +237,61 @@ func (o *GetInventoryMetrics200Response) SetChanges(v []GetInventoryMetrics200Re
 	o.Changes = v
 }
 
+// GetActivities returns the Activities field value
+func (o *GetInventoryMetrics200Response) GetActivities() []GetInventoryMetrics200ResponseActivitiesInner {
+	if o == nil {
+		var ret []GetInventoryMetrics200ResponseActivitiesInner
+		return ret
+	}
+
+	return o.Activities
+}
+
+// GetActivitiesOk returns a tuple with the Activities field value
+// and a boolean to check if the value has been set.
+func (o *GetInventoryMetrics200Response) GetActivitiesOk() ([]GetInventoryMetrics200ResponseActivitiesInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Activities, true
+}
+
+// SetActivities sets field value
+func (o *GetInventoryMetrics200Response) SetActivities(v []GetInventoryMetrics200ResponseActivitiesInner) {
+	o.Activities = v
+}
+
+// GetActivityHistory returns the ActivityHistory field value
+// If the value is explicit nil, the zero value for GetInventoryMetrics200ResponseCoverageMetaActivity will be returned
+func (o *GetInventoryMetrics200Response) GetActivityHistory() GetInventoryMetrics200ResponseCoverageMetaActivity {
+	if o == nil || o.ActivityHistory.Get() == nil {
+		var ret GetInventoryMetrics200ResponseCoverageMetaActivity
+		return ret
+	}
+
+	return *o.ActivityHistory.Get()
+}
+
+// GetActivityHistoryOk returns a tuple with the ActivityHistory field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetInventoryMetrics200Response) GetActivityHistoryOk() (*GetInventoryMetrics200ResponseCoverageMetaActivity, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ActivityHistory.Get(), o.ActivityHistory.IsSet()
+}
+
+// SetActivityHistory sets field value
+func (o *GetInventoryMetrics200Response) SetActivityHistory(v GetInventoryMetrics200ResponseCoverageMetaActivity) {
+	o.ActivityHistory.Set(&v)
+}
+
 // GetEffectiveRange returns the EffectiveRange field value
-// If the value is explicit nil, the zero value for GetInventoryMetrics200ResponseEffectiveRange will be returned
-func (o *GetInventoryMetrics200Response) GetEffectiveRange() GetInventoryMetrics200ResponseEffectiveRange {
+// If the value is explicit nil, the zero value for GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow will be returned
+func (o *GetInventoryMetrics200Response) GetEffectiveRange() GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow {
 	if o == nil || o.EffectiveRange.Get() == nil {
-		var ret GetInventoryMetrics200ResponseEffectiveRange
+		var ret GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow
 		return ret
 	}
 
@@ -194,7 +301,7 @@ func (o *GetInventoryMetrics200Response) GetEffectiveRange() GetInventoryMetrics
 // GetEffectiveRangeOk returns a tuple with the EffectiveRange field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetInventoryMetrics200Response) GetEffectiveRangeOk() (*GetInventoryMetrics200ResponseEffectiveRange, bool) {
+func (o *GetInventoryMetrics200Response) GetEffectiveRangeOk() (*GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -202,7 +309,7 @@ func (o *GetInventoryMetrics200Response) GetEffectiveRangeOk() (*GetInventoryMet
 }
 
 // SetEffectiveRange sets field value
-func (o *GetInventoryMetrics200Response) SetEffectiveRange(v GetInventoryMetrics200ResponseEffectiveRange) {
+func (o *GetInventoryMetrics200Response) SetEffectiveRange(v GetInventoryMetrics200ResponseCoverageMetaActivityGapWindow) {
 	o.EffectiveRange.Set(&v)
 }
 
@@ -254,6 +361,38 @@ func (o *GetInventoryMetrics200Response) GetUnmatchedArrivalsOk() (*int32, bool)
 // SetUnmatchedArrivals sets field value
 func (o *GetInventoryMetrics200Response) SetUnmatchedArrivals(v int32) {
 	o.UnmatchedArrivals.Set(&v)
+}
+
+// GetRevisions returns the Revisions field value if set, zero value otherwise.
+func (o *GetInventoryMetrics200Response) GetRevisions() GetInventoryMetrics200ResponseRevisions {
+	if o == nil || IsNil(o.Revisions) {
+		var ret GetInventoryMetrics200ResponseRevisions
+		return ret
+	}
+	return *o.Revisions
+}
+
+// GetRevisionsOk returns a tuple with the Revisions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetInventoryMetrics200Response) GetRevisionsOk() (*GetInventoryMetrics200ResponseRevisions, bool) {
+	if o == nil || IsNil(o.Revisions) {
+		return nil, false
+	}
+	return o.Revisions, true
+}
+
+// HasRevisions returns a boolean if a field has been set.
+func (o *GetInventoryMetrics200Response) HasRevisions() bool {
+	if o != nil && !IsNil(o.Revisions) {
+		return true
+	}
+
+	return false
+}
+
+// SetRevisions gets a reference to the given GetInventoryMetrics200ResponseRevisions and assigns it to the Revisions field.
+func (o *GetInventoryMetrics200Response) SetRevisions(v GetInventoryMetrics200ResponseRevisions) {
+	o.Revisions = &v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
@@ -341,14 +480,21 @@ func (o GetInventoryMetrics200Response) MarshalJSON() ([]byte, error) {
 
 func (o GetInventoryMetrics200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["coverage"] = o.Coverage
+	toSerialize["basis_note"] = o.BasisNote
 	toSerialize["account"] = o.Account
 	toSerialize["sync"] = o.Sync
 	toSerialize["staleness"] = o.Staleness
 	toSerialize["metrics"] = o.Metrics
 	toSerialize["changes"] = o.Changes
+	toSerialize["activities"] = o.Activities
+	toSerialize["activity_history"] = o.ActivityHistory.Get()
 	toSerialize["effective_range"] = o.EffectiveRange.Get()
 	toSerialize["object_metrics"] = o.ObjectMetrics
 	toSerialize["unmatched_arrivals"] = o.UnmatchedArrivals.Get()
+	if !IsNil(o.Revisions) {
+		toSerialize["revisions"] = o.Revisions
+	}
 	if !IsNil(o.Pagination) {
 		toSerialize["pagination"] = o.Pagination
 	}
@@ -368,11 +514,15 @@ func (o *GetInventoryMetrics200Response) UnmarshalJSON(data []byte) (err error) 
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"coverage",
+		"basis_note",
 		"account",
 		"sync",
 		"staleness",
 		"metrics",
 		"changes",
+		"activities",
+		"activity_history",
 		"effective_range",
 		"object_metrics",
 		"unmatched_arrivals",
@@ -405,14 +555,19 @@ func (o *GetInventoryMetrics200Response) UnmarshalJSON(data []byte) (err error) 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "coverage")
+		delete(additionalProperties, "basis_note")
 		delete(additionalProperties, "account")
 		delete(additionalProperties, "sync")
 		delete(additionalProperties, "staleness")
 		delete(additionalProperties, "metrics")
 		delete(additionalProperties, "changes")
+		delete(additionalProperties, "activities")
+		delete(additionalProperties, "activity_history")
 		delete(additionalProperties, "effective_range")
 		delete(additionalProperties, "object_metrics")
 		delete(additionalProperties, "unmatched_arrivals")
+		delete(additionalProperties, "revisions")
 		delete(additionalProperties, "pagination")
 		delete(additionalProperties, "next_cursor")
 		o.AdditionalProperties = additionalProperties

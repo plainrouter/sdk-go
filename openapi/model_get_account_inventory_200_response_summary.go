@@ -12,6 +12,7 @@ package openapi
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the GetAccountInventory200ResponseSummary type satisfies the MappedNullable interface at compile time
@@ -19,8 +20,9 @@ var _ MappedNullable = &GetAccountInventory200ResponseSummary{}
 
 // GetAccountInventory200ResponseSummary struct for GetAccountInventory200ResponseSummary
 type GetAccountInventory200ResponseSummary struct {
-	Total                *int32           `json:"total,omitempty"`
-	ByLevel              map[string]int32 `json:"by_level,omitempty"`
+	Total                int32                                            `json:"total"`
+	ByLevel              map[string]int32                                 `json:"by_level"`
+	TagCoverage          GetAccountInventory200ResponseSummaryTagCoverage `json:"tag_coverage"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,8 +32,11 @@ type _GetAccountInventory200ResponseSummary GetAccountInventory200ResponseSummar
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetAccountInventory200ResponseSummary() *GetAccountInventory200ResponseSummary {
+func NewGetAccountInventory200ResponseSummary(total int32, byLevel map[string]int32, tagCoverage GetAccountInventory200ResponseSummaryTagCoverage) *GetAccountInventory200ResponseSummary {
 	this := GetAccountInventory200ResponseSummary{}
+	this.Total = total
+	this.ByLevel = byLevel
+	this.TagCoverage = tagCoverage
 	return &this
 }
 
@@ -43,68 +48,76 @@ func NewGetAccountInventory200ResponseSummaryWithDefaults() *GetAccountInventory
 	return &this
 }
 
-// GetTotal returns the Total field value if set, zero value otherwise.
+// GetTotal returns the Total field value
 func (o *GetAccountInventory200ResponseSummary) GetTotal() int32 {
-	if o == nil || IsNil(o.Total) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Total
+
+	return o.Total
 }
 
-// GetTotalOk returns a tuple with the Total field value if set, nil otherwise
+// GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
 func (o *GetAccountInventory200ResponseSummary) GetTotalOk() (*int32, bool) {
-	if o == nil || IsNil(o.Total) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Total, true
+	return &o.Total, true
 }
 
-// HasTotal returns a boolean if a field has been set.
-func (o *GetAccountInventory200ResponseSummary) HasTotal() bool {
-	if o != nil && !IsNil(o.Total) {
-		return true
-	}
-
-	return false
-}
-
-// SetTotal gets a reference to the given int32 and assigns it to the Total field.
+// SetTotal sets field value
 func (o *GetAccountInventory200ResponseSummary) SetTotal(v int32) {
-	o.Total = &v
+	o.Total = v
 }
 
-// GetByLevel returns the ByLevel field value if set, zero value otherwise.
+// GetByLevel returns the ByLevel field value
 func (o *GetAccountInventory200ResponseSummary) GetByLevel() map[string]int32 {
-	if o == nil || IsNil(o.ByLevel) {
+	if o == nil {
 		var ret map[string]int32
 		return ret
 	}
+
 	return o.ByLevel
 }
 
-// GetByLevelOk returns a tuple with the ByLevel field value if set, nil otherwise
+// GetByLevelOk returns a tuple with the ByLevel field value
 // and a boolean to check if the value has been set.
 func (o *GetAccountInventory200ResponseSummary) GetByLevelOk() (map[string]int32, bool) {
-	if o == nil || IsNil(o.ByLevel) {
+	if o == nil {
 		return map[string]int32{}, false
 	}
 	return o.ByLevel, true
 }
 
-// HasByLevel returns a boolean if a field has been set.
-func (o *GetAccountInventory200ResponseSummary) HasByLevel() bool {
-	if o != nil && !IsNil(o.ByLevel) {
-		return true
-	}
-
-	return false
-}
-
-// SetByLevel gets a reference to the given map[string]int32 and assigns it to the ByLevel field.
+// SetByLevel sets field value
 func (o *GetAccountInventory200ResponseSummary) SetByLevel(v map[string]int32) {
 	o.ByLevel = v
+}
+
+// GetTagCoverage returns the TagCoverage field value
+func (o *GetAccountInventory200ResponseSummary) GetTagCoverage() GetAccountInventory200ResponseSummaryTagCoverage {
+	if o == nil {
+		var ret GetAccountInventory200ResponseSummaryTagCoverage
+		return ret
+	}
+
+	return o.TagCoverage
+}
+
+// GetTagCoverageOk returns a tuple with the TagCoverage field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountInventory200ResponseSummary) GetTagCoverageOk() (*GetAccountInventory200ResponseSummaryTagCoverage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TagCoverage, true
+}
+
+// SetTagCoverage sets field value
+func (o *GetAccountInventory200ResponseSummary) SetTagCoverage(v GetAccountInventory200ResponseSummaryTagCoverage) {
+	o.TagCoverage = v
 }
 
 func (o GetAccountInventory200ResponseSummary) MarshalJSON() ([]byte, error) {
@@ -117,12 +130,9 @@ func (o GetAccountInventory200ResponseSummary) MarshalJSON() ([]byte, error) {
 
 func (o GetAccountInventory200ResponseSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Total) {
-		toSerialize["total"] = o.Total
-	}
-	if !IsNil(o.ByLevel) {
-		toSerialize["by_level"] = o.ByLevel
-	}
+	toSerialize["total"] = o.Total
+	toSerialize["by_level"] = o.ByLevel
+	toSerialize["tag_coverage"] = o.TagCoverage
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -132,6 +142,29 @@ func (o GetAccountInventory200ResponseSummary) ToMap() (map[string]interface{}, 
 }
 
 func (o *GetAccountInventory200ResponseSummary) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"total",
+		"by_level",
+		"tag_coverage",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varGetAccountInventory200ResponseSummary := _GetAccountInventory200ResponseSummary{}
 
 	err = json.Unmarshal(data, &varGetAccountInventory200ResponseSummary)
@@ -147,6 +180,7 @@ func (o *GetAccountInventory200ResponseSummary) UnmarshalJSON(data []byte) (err 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "total")
 		delete(additionalProperties, "by_level")
+		delete(additionalProperties, "tag_coverage")
 		o.AdditionalProperties = additionalProperties
 	}
 
